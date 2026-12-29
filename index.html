@@ -1,0 +1,2922 @@
+﻿<!doctype html>
+<html lang="en" data-finish="clear" data-view="gallery">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Branding &middot; Sharvin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #efebe3;
+      --surface: #f7f4ee;
+      --surface-elev: rgba(247, 244, 238, 0.86);
+      --ink: #11100e;
+      --muted: #6a6359;
+      --line: rgba(17, 16, 14, 0.12);
+      --line-strong: rgba(17, 16, 14, 0.24);
+      --dock-bg: rgba(239, 235, 227, 0.78);
+      --dock-active-bg: #11100e;
+      --dock-active-ink: #efebe3;
+      --modal-backdrop: rgba(17, 16, 14, 0.42);
+      --shadow-soft: 0 28px 80px rgba(17, 16, 14, 0.14);
+      --wash-r: 158;
+      --wash-g: 146;
+      --wash-b: 128;
+      --wash-alpha: 0.16;
+      --prism-alpha: 0.0;
+      --display: "Syne", "Helvetica Neue", Arial, sans-serif;
+      --sans: "Inter", "Helvetica Neue", Arial, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, monospace;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    html[data-finish="prism"] {
+      --bg: #eeeae3;
+      --surface: #f8f6f2;
+      --surface-elev: rgba(248, 246, 242, 0.84);
+      --ink: #11100e;
+      --muted: #655e55;
+      --line: rgba(17, 16, 14, 0.11);
+      --line-strong: rgba(17, 16, 14, 0.24);
+      --dock-bg: rgba(248, 246, 242, 0.74);
+      --wash-alpha: 0.24;
+      --prism-alpha: 0.16;
+    }
+
+    html[data-finish="obsidian"] {
+      --bg: #0e0d0c;
+      --surface: #171513;
+      --surface-elev: rgba(23, 21, 19, 0.88);
+      --ink: #f1ece3;
+      --muted: #9e968a;
+      --line: rgba(241, 236, 227, 0.13);
+      --line-strong: rgba(241, 236, 227, 0.28);
+      --dock-bg: rgba(20, 18, 16, 0.82);
+      --dock-active-bg: #f1ece3;
+      --dock-active-ink: #0e0d0c;
+      --modal-backdrop: rgba(4, 4, 3, 0.72);
+      --shadow-soft: 0 32px 96px rgba(0, 0, 0, 0.56);
+      --wash-alpha: 0.22;
+      --prism-alpha: 0.08;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color 0.55s var(--ease-out), color 0.45s var(--ease-out);
+    }
+
+    html[data-view="gallery"],
+    html[data-view="gallery"] body {
+      height: 100%;
+      overflow: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+    button:focus-visible, a:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    /* Dynamic ambient museum wash tinted from centered brand's dominant color */
+    .ambient-wash {
+      position: fixed;
+      inset: -12%;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(56% 52% at 50% 42%, rgba(var(--wash-r), var(--wash-g), var(--wash-b), var(--wash-alpha)) 0%, transparent 72%),
+        radial-gradient(38% 36% at 22% 28%, rgba(120, 198, 224, var(--prism-alpha)) 0%, transparent 70%),
+        radial-gradient(40% 38% at 78% 64%, rgba(226, 168, 134, var(--prism-alpha)) 0%, transparent 70%);
+      transition: opacity 0.6s ease;
+    }
+
+    /* Minimal floating topbar matching graphic-design.html */
+    .topbar {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 1.75rem;
+      pointer-events: none;
+    }
+    .topbar > * { pointer-events: auto; }
+    .brand-mark {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 0.96rem;
+      letter-spacing: -0.025em;
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+    }
+    .brand-mark:hover { opacity: 0.68; }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .top-actions button, .top-actions a {
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: color 0.2s ease;
+    }
+    .top-actions button:hover, .top-actions a:hover { color: var(--ink); }
+
+    /* WebGL Monolith Corridor Stage */
+    .stage-wrap {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      overflow: hidden;
+      transition: opacity 0.45s var(--ease-out), visibility 0.45s ease;
+    }
+    html[data-view="index"] .stage-wrap {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    #gl-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: grab;
+    }
+    #gl-canvas.dragging { cursor: grabbing; }
+    #gl-canvas.hovering { cursor: pointer; }
+
+    /* Architectural floating caption directly below centered monolith */
+    .stage-hud {
+      position: fixed;
+      left: 50%;
+      bottom: 5.15rem;
+      transform: translateX(-50%);
+      z-index: 20;
+      width: min(760px, calc(100% - 2rem));
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem 1.5rem;
+      padding: 0.9rem 1.15rem;
+      border-top: 1px solid var(--line);
+      pointer-events: none;
+      transition: opacity 0.4s var(--ease-out), transform 0.45s var(--ease-out);
+    }
+    .stage-hud > * { pointer-events: auto; }
+    html[data-view="index"] .stage-hud {
+      opacity: 0;
+      transform: translate(-50%, 14px);
+      pointer-events: none;
+    }
+    .hud-meta {
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .hud-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+    #hud-via:not(:empty)::before {
+      content: "·";
+      margin-right: 0.65rem;
+      opacity: 0.55;
+    }
+    .hud-swatch-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgb(var(--wash-r), var(--wash-g), var(--wash-b));
+      border: 1px solid var(--line-strong);
+      flex: 0 0 auto;
+      transition: background-color 0.4s ease;
+    }
+    .hud-title {
+      font-family: var(--display);
+      font-size: clamp(1.3rem, 2.7vw, 2.05rem);
+      font-weight: 700;
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .hud-line {
+      margin-top: 0.22rem;
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.4;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 54ch;
+    }
+    .hud-inspect {
+      flex: 0 0 auto;
+      min-height: 36px;
+      padding: 0 0.95rem;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: var(--dock-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .hud-inspect:hover {
+      background: var(--dock-active-bg);
+      color: var(--dock-active-ink);
+      border-color: var(--dock-active-bg);
+    }
+
+    /* Editorial Index View */
+    .index-view {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      padding: 5.75rem clamp(1.25rem, 4vw, 3.5rem) 7.5rem;
+      display: none;
+      opacity: 0;
+    }
+    html[data-view="index"] .index-view {
+      display: block;
+      opacity: 1;
+    }
+    .index-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem 2rem;
+      padding-bottom: 1.75rem;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: clamp(2rem, 4vw, 3.25rem);
+    }
+    .index-head h1 {
+      font-family: var(--display);
+      font-size: clamp(2.5rem, 6.4vw, 5.2rem);
+      font-weight: 800;
+      line-height: 0.9;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+    }
+    .index-head p {
+      max-width: 36ch;
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .index-fallback-note {
+      display: none;
+      margin-top: 0.5rem;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+    .webgl-off .index-fallback-note { display: block; }
+
+    .index-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: clamp(1.5rem, 2.8vw, 2.75rem) clamp(1rem, 2.2vw, 2rem);
+      align-items: start;
+    }
+    .idx-card {
+      text-align: left;
+      display: block;
+      width: 100%;
+      position: relative;
+      transition: transform 0.35s var(--ease-out);
+    }
+    .idx-card:nth-child(9n+1) { grid-column: span 5; }
+    .idx-card:nth-child(9n+2) { grid-column: span 4; margin-top: 3.5rem; }
+    .idx-card:nth-child(9n+3) { grid-column: span 3; margin-top: 1rem; }
+    .idx-card:nth-child(9n+4) { grid-column: span 4; margin-top: 0.5rem; }
+    .idx-card:nth-child(9n+5) { grid-column: span 5; margin-top: 2.5rem; }
+    .idx-card:nth-child(9n+6) { grid-column: span 3; margin-top: 0; }
+    .idx-card:nth-child(9n+7) { grid-column: span 6; margin-top: 1.5rem; }
+    .idx-card:nth-child(9n+8) { grid-column: span 3; margin-top: 3.5rem; }
+    .idx-card:nth-child(9n+9) { grid-column: span 3; margin-top: 0.5rem; }
+
+    .idx-frame {
+      position: relative;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 0.55rem;
+      transition: border-color 0.3s ease, box-shadow 0.4s var(--ease-out);
+    }
+    .idx-card:hover .idx-frame {
+      border-color: var(--line-strong);
+      box-shadow: var(--shadow-soft);
+    }
+    .idx-frame-inner {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      background: var(--bg);
+    }
+    .idx-frame-inner img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.65s var(--ease-out);
+    }
+    .idx-card:hover .idx-frame-inner img { transform: scale(1.035); }
+    .idx-cap {
+      margin-top: 0.7rem;
+      padding-top: 0.55rem;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+    .idx-cap-left { min-width: 0; }
+    .idx-cap-num {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .idx-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--muted);
+      display: inline-block;
+      border: 1px solid var(--line);
+    }
+    .idx-cap h3 {
+      font-family: var(--display);
+      font-size: clamp(1rem, 1.35vw, 1.24rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      margin-top: 0.18rem;
+    }
+    .idx-cap-via {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      color: var(--muted);
+      text-align: right;
+      white-space: nowrap;
+      padding-top: 0.15rem;
+    }
+
+    /* Floating Bottom Dock — strictly 4 controls */
+    .dock {
+      position: fixed;
+      left: 50%;
+      bottom: 1.25rem;
+      transform: translateX(-50%);
+      z-index: 45;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px;
+      border-radius: 999px;
+      background: var(--dock-bg);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 12px 36px rgba(17, 16, 14, 0.1);
+      max-width: calc(100vw - 1.5rem);
+    }
+    .dock button {
+      min-height: 36px;
+      padding: 0 1rem;
+      border-radius: 999px;
+      font-family: var(--sans);
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      white-space: nowrap;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .dock button:hover { color: var(--ink); }
+    .dock button.is-active {
+      background: var(--dock-active-bg);
+      color: var(--dock-active-ink);
+    }
+    .dock button[disabled] {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .dock-sep {
+      width: 1px;
+      height: 16px;
+      background: var(--line);
+      flex: 0 0 auto;
+    }
+
+    /* Architectural Brand Specimen Sheet Overlay */
+    .specimen {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(0.75rem, 3vw, 2.25rem);
+      background: var(--modal-backdrop);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .specimen.open { display: flex; }
+    .specimen-sheet {
+      width: min(1100px, 100%);
+      max-height: min(840px, calc(100vh - 2rem));
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+      overflow: hidden;
+      position: relative;
+    }
+    .spec-visual {
+      background: var(--bg);
+      border-right: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(1rem, 2.8vw, 2.25rem);
+      min-height: 280px;
+      position: relative;
+      overflow: hidden;
+    }
+    .spec-visual::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(70% 70% at 50% 50%, rgba(var(--spec-r, 158), var(--spec-g, 146), var(--spec-b, 128), 0.16), transparent 72%);
+    }
+    .spec-plate {
+      position: relative;
+      z-index: 1;
+      max-width: 100%;
+      max-height: calc(100vh - 6.5rem);
+      border: 1px solid var(--line);
+      padding: 0.55rem;
+      background: var(--surface);
+      box-shadow: 0 18px 46px rgba(17, 16, 14, 0.09);
+    }
+    .spec-plate img {
+      display: block;
+      max-width: 100%;
+      max-height: min(680px, calc(100vh - 8rem));
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+    .spec-body {
+      padding: clamp(1.25rem, 2.6vw, 2.25rem);
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+    .spec-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .spec-index {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .spec-close {
+      min-height: 34px;
+      padding: 0 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    .spec-close:hover { color: var(--ink); border-color: var(--line-strong); }
+
+    .spec-header h2 {
+      font-family: var(--display);
+      font-size: clamp(1.7rem, 2.8vw, 2.5rem);
+      font-weight: 800;
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+    }
+    .spec-desc {
+      margin-top: 0.6rem;
+      font-size: 0.92rem;
+      color: var(--muted);
+      line-height: 1.55;
+      max-width: 44ch;
+    }
+    .spec-meta {
+      margin-top: 0.65rem;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 0.9rem;
+    }
+
+    .spec-block {
+      border-top: 1px solid var(--line);
+      padding-top: 1rem;
+    }
+    .spec-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.7rem;
+    }
+    .spec-label {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .spec-label-hint {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      color: var(--muted);
+    }
+
+    /* Live extracted 4-swatch palette + real WCAG ratios */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.55rem;
+    }
+    .swatch-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 0.55rem 0.65rem;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      text-align: left;
+      width: 100%;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .swatch-btn:hover {
+      border-color: var(--line-strong);
+      transform: translateY(-1px);
+    }
+    .swatch-chip {
+      width: 34px;
+      height: 34px;
+      flex: 0 0 auto;
+      border: 1px solid rgba(17, 16, 14, 0.14);
+    }
+    .swatch-info {
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .swatch-hex {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      display: block;
+    }
+    .swatch-wcag {
+      font-family: var(--mono);
+      font-size: 0.63rem;
+      color: var(--muted);
+      margin-top: 0.18rem;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+    .wcag-badge {
+      padding: 1px 4px;
+      border: 1px solid var(--line);
+      font-size: 0.57rem;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .wcag-badge.pass-aaa {
+      background: transparent;
+      color: var(--ink);
+      border-color: var(--line-strong);
+    }
+    .swatch-note {
+      grid-column: span 2;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--muted);
+      padding: 0.45rem 0;
+    }
+
+    /* Interactive Typeface Voice Switcher */
+    .voice-tabs {
+      display: inline-flex;
+      border: 1px solid var(--line);
+      padding: 2px;
+      border-radius: 999px;
+      gap: 2px;
+    }
+    .voice-tabs button {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.04em;
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      color: var(--muted);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .voice-tabs button.active {
+      background: var(--dock-active-bg);
+      color: var(--dock-active-ink);
+    }
+    .voice-stage {
+      padding: 1rem 1.1rem;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      min-height: 92px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.45rem;
+    }
+    .voice-wordmark {
+      font-size: clamp(1.35rem, 2.2vw, 1.9rem);
+      line-height: 1.06;
+      color: var(--ink);
+      word-break: break-word;
+      transition: letter-spacing 0.35s var(--ease-out), font-weight 0.2s ease;
+    }
+    .voice-wordmark[data-voice="display"] {
+      font-family: var(--display);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+    }
+    .voice-wordmark[data-voice="editorial"] {
+      font-family: var(--sans);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      text-transform: none;
+    }
+    .voice-wordmark[data-voice="mono"] {
+      font-family: var(--mono);
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      font-size: clamp(1.05rem, 1.6vw, 1.35rem);
+      text-transform: uppercase;
+    }
+    .voice-spec {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .spec-actions {
+      margin-top: auto;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+    .spec-nav {
+      display: flex;
+      gap: 0.4rem;
+    }
+    .btn-outline, .btn-primary {
+      min-height: 38px;
+      padding: 0 1rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .btn-outline {
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+    }
+    .btn-outline:hover { border-color: var(--ink); }
+    .btn-primary {
+      background: var(--dock-active-bg);
+      color: var(--dock-active-ink);
+    }
+    .btn-primary:hover { opacity: 0.86; }
+
+    /* Info modal */
+    .info-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      background: var(--modal-backdrop);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .info-modal.open { display: flex; }
+    .info-card {
+      max-width: 440px;
+      width: 100%;
+      padding: 1.9rem;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      box-shadow: var(--shadow-soft);
+    }
+    .info-card h2 {
+      font-family: var(--display);
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.65rem;
+    }
+    .info-card p {
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: var(--muted);
+      margin-bottom: 0.9rem;
+    }
+    .info-keys {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      padding-top: 0.8rem;
+      margin-bottom: 1.25rem;
+      line-height: 1.75;
+    }
+
+    /* Subtle copy toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 5rem;
+      transform: translate(-50%, 10px);
+      z-index: 95;
+      padding: 0.5rem 0.95rem;
+      border-radius: 999px;
+      background: var(--dock-active-bg);
+      color: var(--dock-active-ink);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease, transform 0.25s var(--ease-out);
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    @media (max-width: 960px) {
+      .idx-card:nth-child(n) { grid-column: span 6; margin-top: 0; }
+      .specimen-sheet {
+        grid-template-columns: 1fr;
+        max-height: calc(100vh - 1.5rem);
+        overflow-y: auto;
+      }
+      .spec-visual {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+        min-height: 220px;
+      }
+      .spec-plate img { max-height: 36vh; }
+      .spec-body { overflow-y: visible; }
+    }
+
+    @media (max-width: 560px) {
+      .topbar { padding: 1rem 1.1rem; }
+      .top-actions { gap: 0.9rem; font-size: 0.82rem; }
+      .idx-card:nth-child(n) { grid-column: span 12; }
+      .stage-hud {
+        bottom: 4.85rem;
+        padding: 0.75rem 0.85rem;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.6rem;
+      }
+      .hud-line { white-space: normal; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; }
+      .dock { padding: 4px; gap: 2px; }
+      .dock button { padding: 0 0.78rem; font-size: 0.75rem; min-height: 34px; }
+      .swatch-grid { grid-template-columns: 1fr; }
+      .swatch-note { grid-column: span 1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-wash" id="ambient-wash" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand-mark" href="https://szg-zone.github.io/x1rvin/#index">Sharvin</a>
+    <div class="top-actions">
+      <a href="https://szg-zone.github.io/x1rvin/#index">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Back
+      </a>
+      <button type="button" id="info-btn">Info</button>
+    </div>
+  </header>
+
+  <!-- Full-bleed Three.js Prismatic Monolith Corridor -->
+  <div class="stage-wrap" id="stage-wrap">
+    <canvas id="gl-canvas" aria-label="Interactive 3D branding monolith archive. Drag, scroll, or use arrow keys to browse. Click the centered monolith to open its specimen sheet."></canvas>
+  </div>
+
+  <!-- Minimal floating gallery HUD -->
+  <section class="stage-hud" id="stage-hud" aria-live="polite">
+    <div class="hud-meta">
+      <div class="hud-eyebrow">
+        <span class="hud-swatch-dot" id="hud-dot" aria-hidden="true"></span>
+        <span id="hud-count">01 / 09</span>
+        <span id="hud-via"></span>
+      </div>
+      <h1 class="hud-title" id="hud-title">Canopy Coffee</h1>
+      <p class="hud-line" id="hud-line"></p>
+    </div>
+    <button type="button" class="hud-inspect" id="hud-inspect">
+      Inspect
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+    </button>
+  </section>
+
+  <!-- Asymmetric Editorial Index View (also WebGL fallback) -->
+  <main class="index-view" id="index-view" aria-label="Branding editorial index">
+    <div class="index-head">
+      <div>
+        <h1>Branding<br>Archive</h1>
+        <p class="index-fallback-note" id="fallback-note">WebGL is unavailable on this device — showing the editorial index directly.</p>
+      </div>
+      <p>Nine brand identities, content systems, and campaign plates. Select any plate to open its live-extracted color palette, WCAG contrast check, and typeface voice specimen.</p>
+    </div>
+    <div class="index-grid" id="index-grid"></div>
+  </main>
+
+  <!-- Floating Bottom Dock — strictly 4 controls -->
+  <nav class="dock" aria-label="Archive controls">
+    <button type="button" id="dock-prev" aria-label="Previous brand">Prev</button>
+    <button type="button" id="dock-next" aria-label="Next brand">Next</button>
+    <span class="dock-sep" aria-hidden="true"></span>
+    <button type="button" id="dock-view" aria-pressed="false">Index</button>
+    <button type="button" id="dock-finish" aria-label="Cycle gallery finish shader mode">Clear</button>
+  </nav>
+
+  <!-- Architectural Brand Specimen Sheet -->
+  <div class="specimen" id="specimen" role="dialog" aria-modal="true" aria-labelledby="spec-title">
+    <div class="specimen-sheet" id="specimen-sheet">
+      <div class="spec-visual" id="spec-visual">
+        <div class="spec-plate">
+          <img id="spec-img" src="" alt="">
+        </div>
+      </div>
+      <div class="spec-body">
+        <div class="spec-top">
+          <span class="spec-index" id="spec-index">01 / 09 &middot; Brand</span>
+          <button type="button" class="spec-close" id="spec-close">Close</button>
+        </div>
+
+        <div class="spec-header">
+          <h2 id="spec-title"></h2>
+          <p class="spec-desc" id="spec-desc"></p>
+          <div class="spec-meta" id="spec-meta"></div>
+        </div>
+
+        <div class="spec-block">
+          <div class="spec-label-row">
+            <span class="spec-label">Extracted Palette</span>
+            <span class="spec-label-hint" id="spec-contrast-ref">WCAG vs Alabaster #EFEBE3</span>
+          </div>
+          <div class="swatch-grid" id="spec-swatches"></div>
+        </div>
+
+        <div class="spec-block">
+          <div class="spec-label-row">
+            <span class="spec-label">Typeface Voice</span>
+            <div class="voice-tabs" role="tablist" aria-label="Preview typeface voice">
+              <button type="button" class="active" role="tab" aria-selected="true" data-voice-btn="display">Display</button>
+              <button type="button" role="tab" aria-selected="false" data-voice-btn="editorial">Editorial</button>
+              <button type="button" role="tab" aria-selected="false" data-voice-btn="mono">Mono</button>
+            </div>
+          </div>
+          <div class="voice-stage">
+            <div class="voice-wordmark" id="voice-wordmark" data-voice="display"></div>
+            <div class="voice-spec" id="voice-spec">Syne &middot; 800 &middot; -0.04em &middot; Uppercase</div>
+          </div>
+        </div>
+
+        <div class="spec-actions">
+          <div class="spec-nav">
+            <button type="button" class="btn-outline" id="spec-prev">Prev</button>
+            <button type="button" class="btn-outline" id="spec-next">Next</button>
+          </div>
+          <a class="btn-primary" id="spec-link" href="#" target="_blank" rel="noopener">
+            Open original
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Info Modal -->
+  <div class="info-modal" id="info-modal" role="dialog" aria-modal="true" aria-labelledby="info-title">
+    <div class="info-card">
+      <h2 id="info-title">Prismatic Monolith Archive</h2>
+      <p>Nine brand plates housed as distinct architectural objects — twin glass monoliths, a carved stone plinth, layered echoes, ribbed flanks, structural blades, and a suspended gallery plate. Each form preserves its photograph's true aspect ratio with whisper-thin grazing-edge dispersion and an etched rear initial.</p>
+      <p>Click any centered object or index plate to inspect its live-sampled 4-color palette, real WCAG 2.1 contrast ratios against the active gallery finish, and interactive typeface voice specimen.</p>
+      <div class="info-keys">
+        Drag / Wheel / &larr; &rarr; &mdash; Traverse corridor<br>
+        Click center / Enter &mdash; Open specimen sheet<br>
+        Index &mdash; Toggle 3D corridor / editorial grid<br>
+        Clear &mdash; Cycle Clear / Prism / Obsidian finish<br>
+        Esc &mdash; Close drawer or modal
+      </div>
+      <button type="button" class="btn-primary" id="info-close">Close</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="vendor/three.min.js"></script>
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/Observer.min.js"></script>
+  <script src="vendor/Flip.min.js"></script>
+  <script>
+    (() => {
+      // Verified exact 9 branding plates in public/thumbs/
+      const ALLOWED = [
+        'canopy',
+        'park-street-bistro',
+        'betmaster',
+        'bearmount',
+        'hrzn-popup',
+        'sharpz-prelaunch',
+        'sharpz-brownbull',
+        'sharpz-barber-moe',
+        'sharpz-movember'
+      ];
+      const ALLOWED_SET = new Set(ALLOWED);
+
+      const sectionMap = new Map();
+      if (typeof S !== 'undefined' && Array.isArray(S)) {
+        S.forEach(([secId, secTitle, list]) => {
+          (list || []).forEach(entry => {
+            if (entry && entry[5] && ALLOWED_SET.has(entry[5])) {
+              sectionMap.set(entry[5], { entry, secId, secTitle });
+            }
+          });
+        });
+      }
+
+      // Deterministic per-brand architectural object profiles (unique silhouette & material character)
+      const ARCH_PROFILES = {
+        'canopy': {
+          kind: 'twin-monolith',
+          label: 'Twin glass monolith',
+          glyph: 'C',
+          sub: '01 · CANOPY',
+          depth: 0.2,
+          paneGap: 0.145,
+          spinePadX: 0.06,
+          spinePadY: 0.26,
+          restLift: 0.34
+        },
+        'park-street-bistro': {
+          kind: 'stone-plinth',
+          label: 'Carved stone plinth',
+          glyph: 'P',
+          sub: '02 · PARK ST',
+          depth: 0.44,
+          chamferPad: 0.13,
+          chamferDepth: 0.12,
+          restLift: 0.26
+        },
+        'betmaster': {
+          kind: 'glass-echo',
+          label: 'Layered glass echo',
+          glyph: 'B',
+          sub: '03 · BETMASTER',
+          depth: 0.14,
+          echoOffsets: [
+            { x: -0.14, y: 0.09, z: -0.22, alpha: 0.38 },
+            { x: -0.28, y: 0.18, z: -0.44, alpha: 0.2 }
+          ],
+          restLift: 0.36
+        },
+        'bearmount': {
+          kind: 'ribbed-monolith',
+          label: 'Ribbed monolith',
+          glyph: 'B',
+          sub: '04 · BEARMOUNT',
+          depth: 0.28,
+          backWing: 0.22,
+          finCount: 5,
+          restLift: 0.3
+        },
+        'hrzn-popup': {
+          kind: 'suspended-gallery',
+          label: 'Suspended gallery plate',
+          glyph: 'H',
+          sub: '05 · HRZN',
+          depth: 0.075,
+          restLift: 0.72,
+          plinthHeight: 0.055,
+          plinthDepth: 0.62
+        },
+        'sharpz-prelaunch': {
+          kind: 'sharpz-blade',
+          label: 'Carved blade · Cage I',
+          glyph: 'S',
+          sub: '06 · SHARPZ',
+          depth: 0.13,
+          cageGap: 0.21,
+          cageOffsetX: 0.08,
+          cageOffsetY: 0.05,
+          diagonalBrace: false,
+          doubleRail: false,
+          crownBlade: false,
+          restLift: 0.36
+        },
+        'sharpz-brownbull': {
+          kind: 'sharpz-blade',
+          label: 'Carved blade · Cage II',
+          glyph: 'S',
+          sub: '07 · SHARPZ',
+          depth: 0.15,
+          cageGap: 0.24,
+          cageOffsetX: -0.07,
+          cageOffsetY: 0.04,
+          diagonalBrace: false,
+          doubleRail: true,
+          crownBlade: false,
+          restLift: 0.42
+        },
+        'sharpz-barber-moe': {
+          kind: 'sharpz-blade',
+          label: 'Carved blade · Cage III',
+          glyph: 'S',
+          sub: '08 · SHARPZ',
+          depth: 0.125,
+          cageGap: 0.2,
+          cageOffsetX: 0.06,
+          cageOffsetY: -0.04,
+          diagonalBrace: true,
+          doubleRail: false,
+          crownBlade: false,
+          restLift: 0.36
+        },
+        'sharpz-movember': {
+          kind: 'sharpz-blade',
+          label: 'Carved blade · Cage IV',
+          glyph: 'S',
+          sub: '09 · SHARPZ',
+          depth: 0.145,
+          cageGap: 0.22,
+          cageOffsetX: -0.05,
+          cageOffsetY: 0.06,
+          diagonalBrace: true,
+          doubleRail: false,
+          crownBlade: true,
+          restLift: 0.38
+        }
+      };
+
+      const items = ALLOWED.map((key, idx) => {
+        const hit = sectionMap.get(key);
+        const entry = hit ? hit.entry : [key, key, '', 'Brand', '#', key, '', null];
+        const wh = (typeof THUMB_WH !== 'undefined' && THUMB_WH[key]) ? THUMB_WH[key] : [4, 5];
+        const arch = ARCH_PROFILES[key] || { kind: 'twin-monolith', label: 'Glass monolith', glyph: (entry[1] || key).charAt(0).toUpperCase(), sub: key.toUpperCase(), depth: 0.18, restLift: 0.36 };
+        return {
+          idx,
+          key,
+          title: entry[1] || key,
+          desc: entry[2] || '',
+          marker: entry[3] || 'Brand',
+          url: entry[4] || '#',
+          thumb: `thumbs/${key}.jpg`,
+          via: entry[6] || '',
+          secTitle: hit ? hit.secTitle : 'Branding',
+          w: wh[0],
+          h: wh[1],
+          aspect: wh[0] / wh[1],
+          arch,
+          palette: null,
+          paletteError: false,
+          dominant: [158, 146, 128]
+        };
+      });
+
+      const N = items.length;
+      const FINISHES = ['clear', 'prism', 'obsidian'];
+      const FINISH_META = {
+        clear: {
+          label: 'Clear',
+          bgHex: 0xefebe3,
+          bgCss: '#EFEBE3',
+          bgName: 'Alabaster',
+          inkCss: '#11100E',
+          gridColor: 0x11100e,
+          gridAlpha: 0.055,
+          prism: 0.28,
+          glassAlpha: 0.34,
+          rimColor: 0xffffff,
+          reflectAlpha: 0.13,
+          fogDensity: 0.044
+        },
+        prism: {
+          label: 'Prism',
+          bgHex: 0xeeeae3,
+          bgCss: '#EEEAE3',
+          bgName: 'Prism Stone',
+          inkCss: '#11100E',
+          gridColor: 0x26221e,
+          gridAlpha: 0.06,
+          prism: 0.92,
+          glassAlpha: 0.42,
+          rimColor: 0xffffff,
+          reflectAlpha: 0.17,
+          fogDensity: 0.038
+        },
+        obsidian: {
+          label: 'Obsidian',
+          bgHex: 0x0e0d0c,
+          bgCss: '#0E0D0C',
+          bgName: 'Obsidian',
+          inkCss: '#F1ECE3',
+          gridColor: 0xf1ece3,
+          gridAlpha: 0.075,
+          prism: 0.62,
+          glassAlpha: 0.56,
+          rimColor: 0xf2ece0,
+          reflectAlpha: 0.24,
+          fogDensity: 0.048
+        }
+      };
+
+      const VOICE_SPECS = {
+        display: 'Syne · 800 · -0.04em · Uppercase',
+        editorial: 'Inter · 500 · -0.02em · Sentence case',
+        mono: 'JetBrains Mono · 500 · +0.06em · Uppercase'
+      };
+
+      // State
+      let currentIndex = 0;
+      let finishIdx = 0;
+      let finishKey = 'clear';
+      let viewMode = 'gallery';
+      let specIndex = 0;
+      let activeVoice = 'display';
+      let lastFocusEl = null;
+      let webglReady = false;
+      let reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Register GSAP plugins (NO ScrollTrigger)
+      if (window.gsap) {
+        const plugins = [];
+        if (window.Observer) plugins.push(Observer);
+        if (window.Flip) plugins.push(Flip);
+        if (plugins.length) gsap.registerPlugin(...plugins);
+        gsap.matchMedia().add('(prefers-reduced-motion: reduce)', () => {
+          reduced = true;
+          return () => { reduced = false; };
+        });
+      }
+
+      // DOM refs
+      const root = document.documentElement;
+      const canvas = document.getElementById('gl-canvas');
+      const hudCount = document.getElementById('hud-count');
+      const hudVia = document.getElementById('hud-via');
+      const hudTitle = document.getElementById('hud-title');
+      const hudLine = document.getElementById('hud-line');
+      const hudDot = document.getElementById('hud-dot');
+      const hudInspect = document.getElementById('hud-inspect');
+      const indexGrid = document.getElementById('index-grid');
+      const dockPrev = document.getElementById('dock-prev');
+      const dockNext = document.getElementById('dock-next');
+      const dockView = document.getElementById('dock-view');
+      const dockFinish = document.getElementById('dock-finish');
+      const specimen = document.getElementById('specimen');
+      const specimenSheet = document.getElementById('specimen-sheet');
+      const specVisual = document.getElementById('spec-visual');
+      const specImg = document.getElementById('spec-img');
+      const specIndexEl = document.getElementById('spec-index');
+      const specTitle = document.getElementById('spec-title');
+      const specDesc = document.getElementById('spec-desc');
+      const specMeta = document.getElementById('spec-meta');
+      const specSwatches = document.getElementById('spec-swatches');
+      const specContrastRef = document.getElementById('spec-contrast-ref');
+      const specLink = document.getElementById('spec-link');
+      const specClose = document.getElementById('spec-close');
+      const voiceWordmark = document.getElementById('voice-wordmark');
+      const voiceSpec = document.getElementById('voice-spec');
+      const infoModal = document.getElementById('info-modal');
+      const infoBtn = document.getElementById('info-btn');
+      const infoClose = document.getElementById('info-close');
+      const toastEl = document.getElementById('toast');
+
+      const pad2 = n => String(n).padStart(2, '0');
+      const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+      let toastTimer = null;
+      const showToast = msg => {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1800);
+      };
+
+      // Color & WCAG 2.1 contrast utilities
+      const rgbToHex = (r, g, b) =>
+        '#' + [r, g, b].map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('').toUpperCase();
+
+      const hexToRgb = hex => {
+        const h = hex.replace('#', '');
+        return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+      };
+
+      const relLum = (r, g, b) => {
+        const lin = v => {
+          const s = v / 255;
+          return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+        };
+        return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+      };
+
+      const contrastRatio = (rgbA, rgbB) => {
+        const l1 = relLum(rgbA[0], rgbA[1], rgbA[2]);
+        const l2 = relLum(rgbB[0], rgbB[1], rgbB[2]);
+        const hi = Math.max(l1, l2);
+        const lo = Math.min(l1, l2);
+        return (hi + 0.05) / (lo + 0.05);
+      };
+
+      const wcagGrade = r => {
+        if (r >= 7) return { label: 'AAA', cls: 'pass-aaa' };
+        if (r >= 4.5) return { label: 'AA', cls: 'pass-aa' };
+        if (r >= 3.0) return { label: 'AA Lg', cls: 'pass-lg' };
+        return { label: '<3:1', cls: '' };
+      };
+
+      const rgbSat = (r, g, b) => {
+        const max = Math.max(r, g, b), min = Math.min(r, g, b);
+        if (max === 0) return 0;
+        return (max - min) / max;
+      };
+
+      const colorDist = (a, b) => {
+        const dr = a[0] - b[0], dg = a[1] - b[1], db = a[2] - b[2];
+        return Math.sqrt(dr * dr + dg * dg + db * db);
+      };
+
+      // Live canvas extraction of 4 distinct brand swatches
+      const extractPaletteFromImg = (item, img) => {
+        if (item.palette || item.paletteError) return;
+        try {
+          const size = 64;
+          const off = document.createElement('canvas');
+          off.width = size;
+          off.height = size;
+          const ctx = off.getContext('2d', { willReadFrequently: true });
+          if (!ctx) return;
+          ctx.drawImage(img, 0, 0, size, size);
+          const data = ctx.getImageData(0, 0, size, size).data;
+
+          const buckets = new Map();
+          for (let i = 0; i < data.length; i += 4) {
+            const a = data[i + 3];
+            if (a < 180) continue;
+            const r = data[i], g = data[i + 1], b = data[i + 2];
+            const br = r >> 4, bg = g >> 4, bb = b >> 4;
+            const key = (br << 8) | (bg << 4) | bb;
+            let entry = buckets.get(key);
+            if (!entry) {
+              entry = { r: 0, g: 0, b: 0, n: 0, score: 0 };
+              buckets.set(key, entry);
+            }
+            const sat = rgbSat(r, g, b);
+            const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+            const midBoost = 1 - Math.abs(lum - 0.48) * 0.55;
+            const w = 1 + sat * 1.45 * midBoost;
+            entry.r += r;
+            entry.g += g;
+            entry.b += b;
+            entry.n += 1;
+            entry.score += w;
+          }
+
+          const candidates = Array.from(buckets.values())
+            .map(b => ({
+              rgb: [Math.round(b.r / b.n), Math.round(b.g / b.n), Math.round(b.b / b.n)],
+              count: b.n,
+              score: b.score
+            }))
+            .sort((a, b) => b.score - a.score);
+
+          if (!candidates.length) {
+            item.paletteError = true;
+            return;
+          }
+
+          // Dominant wash color = most frequent non-extreme tone
+          const domPick = candidates.slice(0, 8).sort((a, b) => {
+            const sa = a.count * (0.65 + rgbSat(...a.rgb));
+            const sb = b.count * (0.65 + rgbSat(...b.rgb));
+            return sb - sa;
+          })[0] || candidates[0];
+          item.dominant = domPick.rgb;
+
+          // Greedily pick 4 distinct colors
+          const chosen = [];
+          const thresholds = [68, 46, 28, 14, 0];
+          for (const th of thresholds) {
+            for (const c of candidates) {
+              if (chosen.length >= 4) break;
+              if (chosen.every(p => colorDist(p.rgb, c.rgb) >= th)) {
+                chosen.push(c);
+              }
+            }
+            if (chosen.length >= 4) break;
+          }
+
+          item.palette = chosen.slice(0, 4).map(c => ({
+            rgb: c.rgb,
+            hex: rgbToHex(c.rgb[0], c.rgb[1], c.rgb[2])
+          }));
+
+          // Update UI dots & ambient wash if relevant
+          const dot = indexGrid.querySelector(`[data-dot-idx="${item.idx}"]`);
+          if (dot) dot.style.backgroundColor = rgbToHex(...item.dominant);
+          if (item.idx === currentIndex) applyAmbientWash(item.dominant);
+          if (specimen.classList.contains('open') && specIndex === item.idx) renderSwatches(item);
+        } catch (err) {
+          item.paletteError = true;
+        }
+      };
+
+      // Preload images for palette extraction + crisp index display
+      const preloadAllPalettes = () => {
+        items.forEach(item => {
+          const img = new Image();
+          img.decoding = 'async';
+          img.onload = () => extractPaletteFromImg(item, img);
+          img.src = item.thumb;
+        });
+      };
+
+      // Smoothly tint ambient gallery wash from centered brand's dominant RGB
+      const washProxy = { r: 158, g: 146, b: 128 };
+      const applyAmbientWash = rgb => {
+        const [r, g, b] = rgb;
+        if (window.gsap && !reduced) {
+          gsap.to(washProxy, {
+            r, g, b,
+            duration: 0.75,
+            ease: 'power2.out',
+            overwrite: 'auto',
+            onUpdate: () => {
+              root.style.setProperty('--wash-r', Math.round(washProxy.r));
+              root.style.setProperty('--wash-g', Math.round(washProxy.g));
+              root.style.setProperty('--wash-b', Math.round(washProxy.b));
+            }
+          });
+        } else {
+          washProxy.r = r; washProxy.g = g; washProxy.b = b;
+          root.style.setProperty('--wash-r', r);
+          root.style.setProperty('--wash-g', g);
+          root.style.setProperty('--wash-b', b);
+        }
+      };
+
+      // Sync HUD text
+      const updateHUD = idx => {
+        const item = items[idx];
+        hudCount.textContent = `${pad2(idx + 1)} / ${pad2(N)}`;
+        hudVia.textContent = item.via;
+        hudTitle.textContent = item.title;
+        hudLine.textContent = item.desc;
+        applyAmbientWash(item.dominant);
+      };
+
+      // Build asymmetric editorial index grid
+      const buildIndexGrid = () => {
+        indexGrid.innerHTML = items.map(item => `
+          <button type="button" class="idx-card" data-idx="${item.idx}">
+            <div class="idx-frame">
+              <div class="idx-frame-inner" style="aspect-ratio: ${item.w} / ${item.h};">
+                <img src="${esc(item.thumb)}" alt="${esc(item.title)}" loading="lazy" width="${item.w}" height="${item.h}">
+              </div>
+            </div>
+            <div class="idx-cap">
+              <div class="idx-cap-left">
+                <span class="idx-cap-num"><span class="idx-dot" data-dot-idx="${item.idx}"></span>${pad2(item.idx + 1)} &middot; ${esc(item.marker)}</span>
+                <h3>${esc(item.title)}</h3>
+              </div>
+              <span class="idx-cap-via">${esc(item.via || `${item.w}×${item.h}`)}</span>
+            </div>
+          </button>
+        `).join('');
+
+        indexGrid.querySelectorAll('.idx-card').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.idx);
+            currentIndex = idx;
+            if (webglReady) jumpToIndex(idx, true);
+            openSpecimen(idx, btn);
+          });
+        });
+      };
+
+      // Render 4 swatches + calculated WCAG contrast against active gallery finish & opposite
+      const renderSwatches = item => {
+        const fm = FINISH_META[finishKey];
+        const bgRgb = hexToRgb(fm.bgCss);
+        const alabasterRgb = hexToRgb('#EFEBE3');
+        const obsidianRgb = hexToRgb('#0E0D0C');
+        specContrastRef.textContent = `WCAG vs ${fm.bgName} ${fm.bgCss}`;
+
+        if (item.paletteError) {
+          specSwatches.innerHTML = `<div class="swatch-note">Palette sampling is blocked in this browser origin (open via local HTTP server to extract live swatches).</div>`;
+          return;
+        }
+        if (!item.palette) {
+          specSwatches.innerHTML = `<div class="swatch-note">Sampling pixels from plate…</div>`;
+          return;
+        }
+
+        specSwatches.innerHTML = item.palette.map(sw => {
+          const activeRatio = contrastRatio(sw.rgb, bgRgb);
+          const grade = wcagGrade(activeRatio);
+          const lightR = contrastRatio(sw.rgb, alabasterRgb);
+          const darkR = contrastRatio(sw.rgb, obsidianRgb);
+          const altText = finishKey === 'obsidian'
+            ? `vs Light ${lightR.toFixed(1)}:1`
+            : `vs Dark ${darkR.toFixed(1)}:1`;
+          return `
+            <button type="button" class="swatch-btn" data-hex="${sw.hex}" aria-label="Copy ${sw.hex}, contrast ${activeRatio.toFixed(1)} to 1 (${grade.label})">
+              <span class="swatch-chip" style="background:${sw.hex};"></span>
+              <span class="swatch-info">
+                <span class="swatch-hex">${sw.hex}</span>
+                <span class="swatch-wcag">
+                  <strong>${activeRatio.toFixed(1)}:1</strong>
+                  <span class="wcag-badge ${grade.cls}">${grade.label}</span>
+                  <span>${altText}</span>
+                </span>
+              </span>
+            </button>`;
+        }).join('');
+
+        specSwatches.querySelectorAll('.swatch-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const hex = btn.dataset.hex;
+            const done = () => showToast(`Copied ${hex}`);
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(hex).then(done).catch(() => {
+                fallbackCopy(hex);
+                done();
+              });
+            } else {
+              fallbackCopy(hex);
+              done();
+            }
+          });
+        });
+      };
+
+      const fallbackCopy = text => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+      };
+
+      // Populate Specimen Sheet
+      const populateSpecimen = idx => {
+        specIndex = (idx + N) % N;
+        const item = items[specIndex];
+        specIndexEl.textContent = `${pad2(specIndex + 1)} / ${pad2(N)} · ${item.secTitle}`;
+        specImg.src = item.thumb;
+        specImg.alt = item.title;
+        specTitle.textContent = item.title;
+        specDesc.textContent = item.desc;
+        specMeta.innerHTML = [item.marker, item.arch.label, item.via, `${item.w}×${item.h}px`]
+          .filter(Boolean)
+          .map(t => `<span>${esc(t)}</span>`)
+          .join('');
+        specLink.href = item.url;
+        specVisual.style.setProperty('--spec-r', item.dominant[0]);
+        specVisual.style.setProperty('--spec-g', item.dominant[1]);
+        specVisual.style.setProperty('--spec-b', item.dominant[2]);
+
+        voiceWordmark.textContent = item.title;
+        voiceWordmark.dataset.voice = activeVoice;
+        voiceSpec.textContent = VOICE_SPECS[activeVoice];
+
+        if (!item.palette && !item.paletteError) {
+          const probe = new Image();
+          probe.onload = () => extractPaletteFromImg(item, probe);
+          probe.src = item.thumb;
+        }
+        renderSwatches(item);
+      };
+
+      const openSpecimen = (idx, opener) => {
+        lastFocusEl = opener || document.activeElement;
+        populateSpecimen(idx);
+        specimen.classList.add('open');
+        specClose.focus();
+        if (window.gsap && !reduced) {
+          gsap.fromTo(specimen, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.25, ease: 'power2.out', overwrite: 'auto' });
+          gsap.fromTo(specimenSheet, { y: 26, scale: 0.97 }, { y: 0, scale: 1, duration: 0.42, ease: 'expo.out', overwrite: 'auto' });
+        }
+      };
+
+      const closeSpecimen = () => {
+        if (!specimen.classList.contains('open')) return;
+        const finishClose = () => {
+          specimen.classList.remove('open');
+          if (lastFocusEl && typeof lastFocusEl.focus === 'function') lastFocusEl.focus();
+        };
+        if (window.gsap && !reduced) {
+          gsap.to(specimenSheet, { y: 18, scale: 0.98, duration: 0.22, ease: 'power2.in' });
+          gsap.to(specimen, { autoAlpha: 0, duration: 0.22, ease: 'power2.in', onComplete: finishClose });
+        } else {
+          finishClose();
+        }
+      };
+
+      // Typeface Voice switcher
+      document.querySelectorAll('[data-voice-btn]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeVoice = btn.dataset.voiceBtn;
+          document.querySelectorAll('[data-voice-btn]').forEach(b => {
+            const on = b === btn;
+            b.classList.toggle('active', on);
+            b.setAttribute('aria-selected', on ? 'true' : 'false');
+          });
+          voiceWordmark.dataset.voice = activeVoice;
+          voiceSpec.textContent = VOICE_SPECS[activeVoice];
+          if (window.gsap && !reduced) {
+            gsap.fromTo(voiceWordmark, { y: 6, opacity: 0.45 }, { y: 0, opacity: 1, duration: 0.28, ease: 'expo.out', overwrite: 'auto' });
+          }
+        });
+      });
+
+      // Specimen actions
+      specClose.addEventListener('click', closeSpecimen);
+      specimen.addEventListener('click', e => { if (e.target === specimen) closeSpecimen(); });
+      document.getElementById('spec-prev').addEventListener('click', () => {
+        const next = (specIndex - 1 + N) % N;
+        currentIndex = next;
+        updateHUD(next);
+        if (webglReady) jumpToIndex(next, false);
+        populateSpecimen(next);
+      });
+      document.getElementById('spec-next').addEventListener('click', () => {
+        const next = (specIndex + 1) % N;
+        currentIndex = next;
+        updateHUD(next);
+        if (webglReady) jumpToIndex(next, false);
+        populateSpecimen(next);
+      });
+
+      // Info modal
+      const openInfo = () => {
+        lastFocusEl = infoBtn;
+        infoModal.classList.add('open');
+        infoClose.focus();
+        if (window.gsap && !reduced) {
+          gsap.fromTo('.info-card', { y: 16, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.3, ease: 'expo.out' });
+        }
+      };
+      const closeInfo = () => {
+        infoModal.classList.remove('open');
+        infoBtn.focus();
+      };
+      infoBtn.addEventListener('click', openInfo);
+      infoClose.addEventListener('click', closeInfo);
+      infoModal.addEventListener('click', e => { if (e.target === infoModal) closeInfo(); });
+
+      // Finish Shader Mode cycling (Clear -> Prism -> Obsidian)
+      const applyFinish = key => {
+        finishKey = key;
+        root.dataset.finish = key;
+        const fm = FINISH_META[key];
+        dockFinish.textContent = fm.label;
+        dockFinish.classList.toggle('is-active', key !== 'clear');
+        if (webglReady) syncThreeFinish(fm);
+        if (specimen.classList.contains('open')) renderSwatches(items[specIndex]);
+      };
+
+      dockFinish.addEventListener('click', () => {
+        finishIdx = (finishIdx + 1) % FINISHES.length;
+        applyFinish(FINISHES[finishIdx]);
+      });
+
+      // Gallery / Index View toggle
+      const setViewMode = mode => {
+        if (mode === 'gallery' && !webglReady) return;
+        viewMode = mode;
+        root.dataset.view = mode;
+        dockView.textContent = mode === 'gallery' ? 'Index' : 'Gallery';
+        dockView.classList.toggle('is-active', mode === 'index');
+        dockView.setAttribute('aria-pressed', mode === 'index' ? 'true' : 'false');
+
+        if (mode === 'index') {
+          if (window.gsap && !reduced) {
+            gsap.fromTo('.index-head > *', { y: 20, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.5, stagger: 0.06, ease: 'expo.out', overwrite: 'auto' });
+            gsap.fromTo('.idx-card', { y: 28, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.55, stagger: 0.04, ease: 'power3.out', overwrite: 'auto' });
+          }
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        } else if (webglReady) {
+          onResize();
+          startLoop();
+        }
+      };
+
+      dockView.addEventListener('click', () => {
+        setViewMode(viewMode === 'gallery' ? 'index' : 'gallery');
+      });
+
+      hudInspect.addEventListener('click', () => openSpecimen(currentIndex, hudInspect));
+
+      // Navigation helpers shared by buttons & keyboard
+      let scrollPos = 0;
+      let scrollTarget = 0;
+      let scrollVel = 0;
+      let isDragging = false;
+      let lastWheelAt = 0;
+
+      const stepArchive = dir => {
+        if (viewMode === 'index') {
+          const next = (currentIndex + dir + N) % N;
+          currentIndex = next;
+          updateHUD(next);
+          const cards = indexGrid.querySelectorAll('.idx-card');
+          if (cards[next]) {
+            cards[next].scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+            cards[next].focus({ preventScroll: true });
+          }
+          return;
+        }
+        scrollTarget = Math.round(scrollTarget) + dir;
+        if (reduced) scrollPos = scrollTarget;
+      };
+
+      dockPrev.addEventListener('click', () => stepArchive(-1));
+      dockNext.addEventListener('click', () => stepArchive(1));
+
+      // Keyboard navigation
+      document.addEventListener('keydown', e => {
+        if (specimen.classList.contains('open')) {
+          if (e.key === 'Escape') { e.preventDefault(); closeSpecimen(); }
+          else if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            const next = (specIndex + 1) % N;
+            currentIndex = next;
+            updateHUD(next);
+            if (webglReady) jumpToIndex(next, false);
+            populateSpecimen(next);
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            const next = (specIndex - 1 + N) % N;
+            currentIndex = next;
+            updateHUD(next);
+            if (webglReady) jumpToIndex(next, false);
+            populateSpecimen(next);
+          }
+          return;
+        }
+        if (infoModal.classList.contains('open')) {
+          if (e.key === 'Escape') { e.preventDefault(); closeInfo(); }
+          return;
+        }
+        if (e.key === 'ArrowRight') { e.preventDefault(); stepArchive(1); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); stepArchive(-1); }
+        else if (e.key === 'Enter' && viewMode === 'gallery' && document.activeElement === document.body) {
+          openSpecimen(currentIndex, hudInspect);
+        }
+      });
+
+      // --- Three.js Prismatic Monolith Corridor ---
+      let renderer = null;
+      let scene = null;
+      let camera = null;
+      let floorMesh = null;
+      let floorUniforms = null;
+      let slabs = [];
+      let rafId = 0;
+      let loopActive = false;
+      let spacing = 3.75;
+      let floorY = -1.78;
+      let pointerNdc = { x: 0, y: 0 };
+      let smoothPointer = { x: 0, y: 0 };
+      let pointerDownPos = { x: 0, y: 0 };
+      let finishTweenState = {
+        prism: FINISH_META.clear.prism,
+        glassAlpha: FINISH_META.clear.glassAlpha,
+        reflectAlpha: FINISH_META.clear.reflectAlpha,
+        gridAlpha: FINISH_META.clear.gridAlpha,
+        fogDensity: FINISH_META.clear.fogDensity,
+        bgR: 239 / 255, bgG: 235 / 255, bgB: 227 / 255,
+        gridR: 17 / 255, gridG: 16 / 255, gridB: 14 / 255,
+        obsidian: 0.0
+      };
+
+      const wrapModulo = (val, mod) => ((val % mod) + mod) % mod;
+      const shortestMod = (val, mod) => {
+        let d = wrapModulo(val + mod * 0.5, mod) - mod * 0.5;
+        return d;
+      };
+
+      const jumpToIndex = (idx, instant) => {
+        const curMod = wrapModulo(scrollTarget, N);
+        let delta = idx - curMod;
+        if (delta > N / 2) delta -= N;
+        if (delta < -N / 2) delta += N;
+        scrollTarget += delta;
+        if (instant || reduced) scrollPos = scrollTarget;
+      };
+
+      // Custom GLSL: Architectural Glass Bevel + Fresnel Chromatic Dispersion + Specular Sweep
+      const bevelVertex = `
+        varying vec2 vUv;
+        varying vec3 vNormalW;
+        varying vec3 vViewDir;
+        void main() {
+          vUv = uv;
+          vec4 worldPos = modelMatrix * vec4(position, 1.0);
+          vNormalW = normalize(mat3(modelMatrix) * normal);
+          vViewDir = normalize(cameraPosition - worldPos.xyz);
+          gl_Position = projectionMatrix * viewMatrix * worldPos;
+        }
+      `;
+
+      const bevelFragment = `
+        uniform float uPrism;
+        uniform float uGlassAlpha;
+        uniform float uVel;
+        uniform float uTime;
+        uniform float uFocus;
+        uniform float uObsidian;
+        uniform vec2 uMouse;
+        uniform vec2 uSize;
+        uniform vec2 uInnerRatio;
+        varying vec2 vUv;
+        varying vec3 vNormalW;
+        varying vec3 vViewDir;
+
+        float roundedBoxSDF(vec2 p, vec2 b, float r) {
+          vec2 q = abs(p) - b + r;
+          return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
+        }
+
+        void main() {
+          vec2 centered = (vUv - 0.5) * uSize;
+          vec2 outerHalf = uSize * 0.5;
+          vec2 innerHalf = outerHalf * uInnerRatio;
+
+          float dOuter = roundedBoxSDF(centered, outerHalf, 0.032);
+          float dInner = roundedBoxSDF(centered, innerHalf, 0.01);
+
+          // Border ring mask (1 inside glass margin, 0 over crisp artwork center)
+          float outerClip = smoothstep(0.006, -0.006, dOuter);
+          float frameMask = smoothstep(-0.009, 0.011, dInner) * outerClip;
+
+          // Steep Fresnel response so dispersion lives strictly along grazing edges
+          float ndv = clamp(dot(normalize(vNormalW), normalize(vViewDir)), 0.0, 1.0);
+          float grazing = pow(1.0 - ndv, 3.6);
+          float rimFresnel = pow(1.0 - ndv, 2.5);
+
+          // Whisper-thin precision bevel & rabbet hairlines
+          float outerLine = smoothstep(0.019, 0.0, abs(dOuter + 0.009)) * outerClip;
+          float innerLine = smoothstep(0.013, 0.0, abs(dInner)) * outerClip;
+          float edgeBand = clamp(outerLine * 1.15 + smoothstep(0.068, 0.0, abs(dOuter + 0.014)) * outerClip * (0.28 + rimFresnel * 1.2), 0.0, 1.0);
+
+          // Restrained grazing-edge chromatic dispersion (never washes over the artwork)
+          float angle = atan(centered.y, centered.x);
+          float phase = angle * 1.15 + vUv.x * 1.9 - vUv.y * 1.4 + uMouse.x * 1.35 + uVel * 0.9;
+          vec3 spectrum = vec3(
+            0.56 + 0.44 * sin(phase + 0.0),
+            0.56 + 0.44 * sin(phase + 2.094),
+            0.56 + 0.44 * sin(phase + 4.188)
+          );
+          float dispersion = clamp(uPrism * edgeBand * (0.22 + grazing * 0.95 + abs(uVel) * 0.34), 0.0, 0.48);
+
+          // Clean neutral specular light sweep (pure white, zero rainbow tinting on photo)
+          vec2 sweepAxis = normalize(vec2(0.74, 0.67));
+          float sweepCenter = dot(uMouse, vec2(0.42, -0.22)) + uVel * 0.18;
+          float sweepCoord = dot(vUv - 0.5, sweepAxis);
+          float sweep = exp(-pow((sweepCoord - sweepCenter) * 5.6, 2.0));
+          float hairSweep = exp(-pow((sweepCoord - sweepCenter + 0.38) * 11.0, 2.0)) * 0.35;
+
+          // Neutral architectural glass tone on bevel margin
+          vec3 baseGlass = mix(vec3(0.97, 0.96, 0.94), vec3(0.16, 0.155, 0.145), uObsidian * 0.78);
+          vec3 rimTint = mix(vec3(1.0), spectrum, dispersion);
+
+          vec3 col = mix(baseGlass, spectrum, dispersion * frameMask * 0.58);
+          col += rimTint * (outerLine * 0.88 + innerLine * 0.42) * (0.58 + uFocus * 0.42);
+          col += vec3(1.0) * (sweep * 0.24 + hairSweep * 0.14) * frameMask;
+
+          // Artwork interior stays completely faithful — only an ultra-faint neutral glass sheen
+          float interiorSheen = (sweep * 0.028 + grazing * 0.022) * (1.0 - frameMask);
+          float borderAlpha = frameMask * (uGlassAlpha * 0.44 + rimFresnel * 0.22 + outerLine * 0.46 + innerLine * 0.24);
+          float finalAlpha = clamp(borderAlpha + interiorSheen + outerLine * 0.28, 0.0, 0.86) * outerClip;
+
+          gl_FragColor = vec4(col, finalAlpha);
+        }
+      `;
+
+      // Custom GLSL: Thick Polished Glass Core Body (restrained grazing-edge optical gleam)
+      const bodyVertex = `
+        varying vec3 vNormalW;
+        varying vec3 vViewDir;
+        void main() {
+          vec4 wp = modelMatrix * vec4(position, 1.0);
+          vNormalW = normalize(mat3(modelMatrix) * normal);
+          vViewDir = normalize(cameraPosition - wp.xyz);
+          gl_Position = projectionMatrix * viewMatrix * wp;
+        }
+      `;
+      const bodyFragment = `
+        uniform float uPrism;
+        uniform float uObsidian;
+        uniform float uVel;
+        varying vec3 vNormalW;
+        varying vec3 vViewDir;
+        void main() {
+          float ndv = clamp(dot(normalize(vNormalW), normalize(vViewDir)), 0.0, 1.0);
+          float fres = pow(1.0 - ndv, 3.2);
+          vec3 edgeBase = mix(vec3(0.86, 0.855, 0.84), vec3(0.14, 0.138, 0.135), uObsidian);
+          vec3 prismEdge = vec3(
+            0.58 + 0.42 * sin(fres * 3.8 + vNormalW.x * 1.9 + uVel * 0.9),
+            0.58 + 0.42 * sin(fres * 3.8 + vNormalW.x * 1.9 + 2.09 + uVel * 0.9),
+            0.58 + 0.42 * sin(fres * 3.8 + vNormalW.x * 1.9 + 4.18 + uVel * 0.9)
+          );
+          float disp = clamp(uPrism * fres * (0.34 + abs(uVel) * 0.22), 0.0, 0.42);
+          vec3 col = mix(edgeBase, prismEdge, disp);
+          col += vec3(1.0) * fres * mix(0.24, 0.34, uObsidian);
+          float alpha = mix(0.74, 0.9, uObsidian);
+          gl_FragColor = vec4(col, alpha);
+        }
+      `;
+
+      // Custom GLSL: Warm Opaque Carved Stone Plinth (for Park Street Bistro)
+      const stoneVertex = `
+        varying vec3 vNormalW;
+        varying vec3 vViewDir;
+        varying vec3 vLocalPos;
+        void main() {
+          vLocalPos = position;
+          vec4 wp = modelMatrix * vec4(position, 1.0);
+          vNormalW = normalize(mat3(modelMatrix) * normal);
+          vViewDir = normalize(cameraPosition - wp.xyz);
+          gl_Position = projectionMatrix * viewMatrix * wp;
+        }
+      `;
+      const stoneFragment = `
+        uniform float uObsidian;
+        varying vec3 vNormalW;
+        varying vec3 vViewDir;
+        varying vec3 vLocalPos;
+        float hash21(vec2 p) {
+          p = fract(p * vec2(127.1, 311.7));
+          p += dot(p, p + 34.23);
+          return fract(p.x * p.y);
+        }
+        void main() {
+          vec3 n = normalize(vNormalW);
+          vec3 v = normalize(vViewDir);
+          vec3 lightDir = normalize(vec3(0.45, 0.72, 0.52));
+          float diff = 0.62 + 0.38 * max(dot(n, lightDir), 0.0);
+          float fres = pow(1.0 - clamp(dot(n, v), 0.0, 1.0), 4.0);
+          // Subtle travertine mineral grain & horizontal strata
+          float grain = hash21(floor((vLocalPos.xy + vLocalPos.z) * 58.0));
+          float strata = sin(vLocalPos.y * 19.0 + sin(vLocalPos.x * 4.5) * 0.6) * 0.5 + 0.5;
+          vec3 warmStone = vec3(0.82, 0.785, 0.735) + (grain - 0.5) * 0.045 - strata * 0.028;
+          vec3 basaltStone = vec3(0.165, 0.158, 0.148) + (grain - 0.5) * 0.028 - strata * 0.015;
+          vec3 base = mix(warmStone, basaltStone, uObsidian);
+          vec3 col = base * diff + vec3(0.98, 0.96, 0.92) * fres * mix(0.14, 0.18, uObsidian);
+          gl_FragColor = vec4(col, 1.0);
+        }
+      `;
+
+      // Custom GLSL: Subtle Engraved Typographic Relief Watermark (rear glass plane)
+      const watermarkVertex = `
+        varying vec2 vUv;
+        varying vec3 vNormalW;
+        varying vec3 vViewDir;
+        void main() {
+          vUv = uv;
+          vec4 wp = modelMatrix * vec4(position, 1.0);
+          vNormalW = normalize(mat3(modelMatrix) * normal);
+          vViewDir = normalize(cameraPosition - wp.xyz);
+          gl_Position = projectionMatrix * viewMatrix * wp;
+        }
+      `;
+      const watermarkFragment = `
+        uniform sampler2D uMap;
+        uniform float uReveal;
+        uniform float uObsidian;
+        varying vec2 vUv;
+        varying vec3 vNormalW;
+        varying vec3 vViewDir;
+        void main() {
+          vec4 maskTex = texture2D(uMap, vUv);
+          float ndv = abs(dot(normalize(vNormalW), normalize(vViewDir)));
+          float obliqueBoost = mix(1.0, 1.45, pow(1.0 - clamp(ndv, 0.0, 1.0), 1.8));
+          // Engraved shadow + light relief etched cleanly into glass tone
+          vec3 inkCol = mix(vec3(0.09, 0.085, 0.08), vec3(0.94, 0.92, 0.88), uObsidian);
+          vec3 hiCol = mix(vec3(1.0, 0.99, 0.97), vec3(0.26, 0.25, 0.24), uObsidian);
+          vec3 col = mix(inkCol, hiCol, maskTex.g);
+          float alpha = maskTex.r * uReveal * obliqueBoost;
+          if (alpha < 0.004) discard;
+          gl_FragColor = vec4(col, clamp(alpha, 0.0, 0.28));
+        }
+      `;
+
+      // Procedural engraved brand-initial relief texture (red = mask alpha, green = bevel highlight)
+      const drawWatermarkCanvas = (c, glyph, sub) => {
+        const w = c.width, h = c.height;
+        const ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, w, h);
+
+        const fontSize = Math.round(Math.min(w, h) * 0.72);
+        const fontStr = `800 ${fontSize}px "Syne", "Helvetica Neue", Arial, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        // Shadow pass (low green -> dark engraved recess)
+        ctx.font = fontStr;
+        ctx.fillStyle = 'rgba(255, 40, 0, 0.9)';
+        ctx.fillText(glyph, w * 0.5 - 3, h * 0.48 - 3);
+
+        // Highlight pass (high green -> subtle lower-right lip catch)
+        ctx.fillStyle = 'rgba(220, 235, 0, 0.55)';
+        ctx.fillText(glyph, w * 0.5 + 3, h * 0.48 + 3);
+
+        // Fine etched hairline stroke around giant initial
+        ctx.lineWidth = Math.max(2, w * 0.005);
+        ctx.strokeStyle = 'rgba(255, 195, 0, 0.7)';
+        ctx.strokeText(glyph, w * 0.5, h * 0.48);
+
+        // Architectural micro-caption etched quietly near lower edge
+        if (sub) {
+          ctx.font = `500 ${Math.round(w * 0.042)}px "JetBrains Mono", monospace`;
+          ctx.fillStyle = 'rgba(255, 90, 0, 0.65)';
+          ctx.fillText(sub, w * 0.5, h * 0.87);
+        }
+      };
+
+      const createWatermarkTexture = (glyph, sub) => {
+        const c = document.createElement('canvas');
+        c.width = 512;
+        c.height = 640;
+        drawWatermarkCanvas(c, glyph, sub);
+        const tex = new THREE.CanvasTexture(c);
+        tex.colorSpace = THREE.NoColorSpace;
+        tex.minFilter = THREE.LinearMipmapLinearFilter;
+        tex.magFilter = THREE.LinearFilter;
+        return { tex, canvas: c };
+      };
+
+      // Custom GLSL: Vertical-fade soft floor reflection
+      const reflVertex = `
+        varying vec2 vUv;
+        void main() {
+          vUv = uv;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+      `;
+      const reflFragment = `
+        uniform sampler2D uMap;
+        uniform float uAlpha;
+        uniform float uFocus;
+        varying vec2 vUv;
+        void main() {
+          vec2 fuv = vec2(vUv.x, 1.0 - vUv.y);
+          vec4 tex = texture2D(uMap, fuv);
+          float fade = smoothstep(0.18, 1.0, vUv.y);
+          fade *= fade;
+          float a = fade * uAlpha * (0.48 + uFocus * 0.52);
+          gl_FragColor = vec4(tex.rgb, a);
+        }
+      `;
+
+      // Procedural soft contact shadow texture
+      const createShadowTexture = () => {
+        const c = document.createElement('canvas');
+        c.width = 256;
+        c.height = 128;
+        const ctx = c.getContext('2d');
+        const g = ctx.createRadialGradient(128, 64, 10, 128, 64, 118);
+        g.addColorStop(0, 'rgba(17, 16, 14, 0.44)');
+        g.addColorStop(0.45, 'rgba(17, 16, 14, 0.16)');
+        g.addColorStop(1, 'rgba(17, 16, 14, 0.0)');
+        ctx.save();
+        ctx.scale(1, 0.52);
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, 256, 256);
+        ctx.restore();
+        return new THREE.CanvasTexture(c);
+      };
+
+      const syncThreeFinish = fm => {
+        const targetBg = new THREE.Color(fm.bgHex);
+        const targetGrid = new THREE.Color(fm.gridColor);
+        const obsVal = finishKey === 'obsidian' ? 1.0 : 0.0;
+        const applyNow = () => {
+          scene.background.setRGB(finishTweenState.bgR, finishTweenState.bgG, finishTweenState.bgB);
+          scene.fog.color.setRGB(finishTweenState.bgR, finishTweenState.bgG, finishTweenState.bgB);
+          scene.fog.density = finishTweenState.fogDensity;
+          floorUniforms.uColor.value.setRGB(finishTweenState.gridR, finishTweenState.gridG, finishTweenState.gridB);
+          floorUniforms.uAlpha.value = finishTweenState.gridAlpha;
+          slabs.forEach(s => {
+            s.bevelUniforms.uPrism.value = finishTweenState.prism;
+            s.bevelUniforms.uGlassAlpha.value = finishTweenState.glassAlpha;
+            s.bevelUniforms.uObsidian.value = finishTweenState.obsidian;
+            s.bodyUniforms.uPrism.value = finishTweenState.prism;
+            s.bodyUniforms.uObsidian.value = finishTweenState.obsidian;
+            if (s.stoneUniforms) s.stoneUniforms.uObsidian.value = finishTweenState.obsidian;
+            if (s.wmUniforms) s.wmUniforms.uObsidian.value = finishTweenState.obsidian;
+            s.wireMats.forEach(m => {
+              m.color.setRGB(finishTweenState.gridR, finishTweenState.gridG, finishTweenState.gridB);
+            });
+            s.echoMats.forEach(em => {
+              const t = finishTweenState.obsidian;
+              em.mat.color.setRGB(
+                0.94 + (0.22 - 0.94) * t,
+                0.93 + (0.21 - 0.93) * t,
+                0.91 + (0.2 - 0.91) * t
+              );
+            });
+            s.reflUniforms.uAlpha.value = finishTweenState.reflectAlpha;
+            s.shadowMat.opacity = finishKey === 'obsidian' ? 0.62 : 0.34;
+          });
+        };
+
+        if (window.gsap && !reduced) {
+          gsap.to(finishTweenState, {
+            prism: fm.prism,
+            glassAlpha: fm.glassAlpha,
+            reflectAlpha: fm.reflectAlpha,
+            gridAlpha: fm.gridAlpha,
+            fogDensity: fm.fogDensity,
+            bgR: targetBg.r, bgG: targetBg.g, bgB: targetBg.b,
+            gridR: targetGrid.r, gridG: targetGrid.g, gridB: targetGrid.b,
+            obsidian: obsVal,
+            duration: 0.65,
+            ease: 'power2.inOut',
+            overwrite: 'auto',
+            onUpdate: applyNow
+          });
+        } else {
+          Object.assign(finishTweenState, {
+            prism: fm.prism,
+            glassAlpha: fm.glassAlpha,
+            reflectAlpha: fm.reflectAlpha,
+            gridAlpha: fm.gridAlpha,
+            fogDensity: fm.fogDensity,
+            bgR: targetBg.r, bgG: targetBg.g, bgB: targetBg.b,
+            gridR: targetGrid.r, gridG: targetGrid.g, gridB: targetGrid.b,
+            obsidian: obsVal
+          });
+          applyNow();
+        }
+      };
+
+      const initThree = () => {
+        if (!window.THREE) return false;
+        try {
+          renderer = new THREE.WebGLRenderer({
+            canvas,
+            antialias: true,
+            alpha: false,
+            powerPreference: 'high-performance'
+          });
+        } catch (err) {
+          return false;
+        }
+        if (!renderer || !renderer.getContext()) return false;
+
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+        renderer.toneMapping = THREE.NoToneMapping;
+
+        scene = new THREE.Scene();
+        scene.background = new THREE.Color(FINISH_META.clear.bgHex);
+        scene.fog = new THREE.FogExp2(FINISH_META.clear.bgHex, FINISH_META.clear.fogDensity);
+
+        camera = new THREE.PerspectiveCamera(38, window.innerWidth / window.innerHeight, 0.1, 80);
+        camera.position.set(0, 0.12, 8.6);
+
+        // Minimal infinite architectural gallery floor grid
+        floorUniforms = {
+          uColor: { value: new THREE.Color(FINISH_META.clear.gridColor) },
+          uAlpha: { value: FINISH_META.clear.gridAlpha },
+          uOffset: { value: 0 }
+        };
+        const floorMat = new THREE.ShaderMaterial({
+          transparent: true,
+          depthWrite: false,
+          extensions: { derivatives: true },
+          uniforms: floorUniforms,
+          vertexShader: `
+            varying vec2 vWorld;
+            void main() {
+              vec4 wp = modelMatrix * vec4(position, 1.0);
+              vWorld = wp.xz;
+              gl_Position = projectionMatrix * viewMatrix * wp;
+            }
+          `,
+          fragmentShader: `
+            uniform vec3 uColor;
+            uniform float uAlpha;
+            uniform float uOffset;
+            varying vec2 vWorld;
+            void main() {
+              vec2 coord = vec2((vWorld.x + uOffset) / 3.75, vWorld.y / 3.75);
+              vec2 grid = abs(fract(coord - 0.5) - 0.5) / fwidth(coord);
+              float line = min(grid.x, grid.y);
+              float mask = 1.0 - min(line, 1.0);
+              float distFade = exp(-length(vWorld * vec2(0.085, 0.12)));
+              gl_FragColor = vec4(uColor, mask * uAlpha * distFade);
+            }
+          `
+        });
+        floorMesh = new THREE.Mesh(new THREE.PlaneGeometry(76, 46), floorMat);
+        floorMesh.rotation.x = -Math.PI / 2;
+        floorMesh.position.y = floorY;
+        scene.add(floorMesh);
+
+        const maxAniso = renderer.capabilities.getMaxAnisotropy ? renderer.capabilities.getMaxAnisotropy() : 4;
+        const loader = new THREE.TextureLoader();
+        const shadowTex = createShadowTexture();
+
+        const MAX_H = 3.05;
+        const MAX_W = 3.25;
+        const FRAME_PAD = 0.16;
+
+        slabs = items.map(item => {
+          const arch = item.arch;
+          // Real aspect ratio from THUMB_WH — never stretched!
+          let pw = MAX_H * item.aspect;
+          let ph = MAX_H;
+          if (pw > MAX_W) {
+            pw = MAX_W;
+            ph = pw / item.aspect;
+          }
+          const outerW = pw + FRAME_PAD * 2;
+          const outerH = ph + FRAME_PAD * 2;
+          const slabDepth = arch.depth || 0.17;
+
+          const group = new THREE.Group();
+          const tiltGroup = new THREE.Group();
+          group.add(tiltGroup);
+
+          const tex = loader.load(item.thumb, loadedTex => {
+            if (loadedTex.image) extractPaletteFromImg(item, loadedTex.image);
+          });
+          tex.colorSpace = THREE.SRGBColorSpace;
+          tex.anisotropy = Math.min(8, maxAniso);
+          tex.minFilter = THREE.LinearMipmapLinearFilter;
+          tex.magFilter = THREE.LinearFilter;
+
+          // Shared per-slab finish/material registries
+          const wireMats = [];
+          const echoMats = [];
+          const bodyUniforms = {
+            uPrism: { value: FINISH_META.clear.prism },
+            uObsidian: { value: 0.0 },
+            uVel: { value: 0.0 }
+          };
+          const bodyMat = new THREE.ShaderMaterial({
+            uniforms: bodyUniforms,
+            vertexShader: bodyVertex,
+            fragmentShader: bodyFragment,
+            transparent: true
+          });
+          let stoneUniforms = null;
+          const makeWireMat = opacity => {
+            const m = new THREE.LineBasicMaterial({
+              color: FINISH_META.clear.gridColor,
+              transparent: true,
+              opacity
+            });
+            wireMats.push(m);
+            return m;
+          };
+
+          // Distinct procedural architectural object assembly per brand
+          let frontFaceZ = slabDepth * 0.5;
+          let rearGlassZ = -slabDepth * 0.5;
+          let wmHostW = outerW * 0.96;
+          let wmHostH = outerH * 0.96;
+          let wmOffsetX = 0;
+          let wmOffsetY = 0;
+          let pedestalMesh = null;
+
+          if (arch.kind === 'twin-monolith') {
+            // Canopy: tall slender rear glass monolith spine + recessed floating front pane
+            const spineW = outerW + arch.spinePadX * 2;
+            const spineH = outerH + arch.spinePadY * 2;
+            const spineZ = -(arch.paneGap + slabDepth * 0.5);
+            const spineMesh = new THREE.Mesh(new THREE.BoxGeometry(spineW, spineH, slabDepth), bodyMat);
+            spineMesh.position.z = spineZ;
+            tiltGroup.add(spineMesh);
+
+            const spineEdges = new THREE.LineSegments(new THREE.EdgesGeometry(spineMesh.geometry), makeWireMat(0.24));
+            spineEdges.position.copy(spineMesh.position);
+            tiltGroup.add(spineEdges);
+
+            // Recessed floating front glass plate
+            const frontPane = new THREE.Mesh(new THREE.BoxGeometry(outerW, outerH, 0.048), bodyMat);
+            frontPane.position.z = 0;
+            tiltGroup.add(frontPane);
+
+            // Four precision corner standoffs bridging spine and front glass plate
+            const standoffGeo = new THREE.CylinderGeometry(0.011, 0.011, arch.paneGap, 8);
+            standoffGeo.rotateX(Math.PI / 2);
+            const standoffMat = makeWireMat(0.32);
+            [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sy]) => {
+              const st = new THREE.LineSegments(new THREE.EdgesGeometry(standoffGeo), standoffMat);
+              st.position.set(sx * (outerW * 0.44), sy * (outerH * 0.44), -arch.paneGap * 0.5);
+              tiltGroup.add(st);
+            });
+
+            frontFaceZ = 0.024;
+            rearGlassZ = spineZ - slabDepth * 0.5;
+            wmHostW = spineW * 0.92;
+            wmHostH = spineH * 0.92;
+          } else if (arch.kind === 'stone-plinth') {
+            // Park Street Bistro: warm opaque thick stone plinth block + deep chamfered backing
+            stoneUniforms = { uObsidian: { value: 0.0 } };
+            const stoneMat = new THREE.ShaderMaterial({
+              uniforms: stoneUniforms,
+              vertexShader: stoneVertex,
+              fragmentShader: stoneFragment
+            });
+            const mainPlinth = new THREE.Mesh(new THREE.BoxGeometry(outerW, outerH, slabDepth), stoneMat);
+            tiltGroup.add(mainPlinth);
+
+            const backW = outerW + arch.chamferPad * 2;
+            const backH = outerH + arch.chamferPad * 2;
+            const backZ = -(slabDepth * 0.5 + arch.chamferDepth * 0.5);
+            const chamferBack = new THREE.Mesh(new THREE.BoxGeometry(backW, backH, arch.chamferDepth), stoneMat);
+            chamferBack.position.z = backZ;
+            tiltGroup.add(chamferBack);
+
+            const plinthEdges = new THREE.LineSegments(new THREE.EdgesGeometry(mainPlinth.geometry), makeWireMat(0.16));
+            tiltGroup.add(plinthEdges);
+            const backEdges = new THREE.LineSegments(new THREE.EdgesGeometry(chamferBack.geometry), makeWireMat(0.14));
+            backEdges.position.z = backZ;
+            tiltGroup.add(backEdges);
+
+            frontFaceZ = slabDepth * 0.5;
+            rearGlassZ = backZ - arch.chamferDepth * 0.5;
+            wmHostW = backW * 0.92;
+            wmHostH = backH * 0.92;
+          } else if (arch.kind === 'glass-echo') {
+            // Betmaster: primary glass slab + double-offset layered architectural glass echoes behind
+            const bodyMesh = new THREE.Mesh(new THREE.BoxGeometry(outerW, outerH, slabDepth), bodyMat);
+            tiltGroup.add(bodyMesh);
+            const primaryEdges = new THREE.LineSegments(new THREE.EdgesGeometry(bodyMesh.geometry), makeWireMat(0.24));
+            tiltGroup.add(primaryEdges);
+
+            arch.echoOffsets.forEach(eo => {
+              const eMat = new THREE.MeshBasicMaterial({
+                color: 0xf0ede6,
+                transparent: true,
+                opacity: eo.alpha,
+                depthWrite: false
+              });
+              echoMats.push({ mat: eMat, baseAlpha: eo.alpha });
+              const echoBox = new THREE.Mesh(new THREE.BoxGeometry(outerW, outerH, 0.036), eMat);
+              echoBox.position.set(eo.x, eo.y, eo.z);
+              tiltGroup.add(echoBox);
+              const echoEdges = new THREE.LineSegments(new THREE.EdgesGeometry(echoBox.geometry), makeWireMat(eo.alpha * 0.78));
+              echoEdges.position.copy(echoBox.position);
+              tiltGroup.add(echoEdges);
+            });
+
+            rearGlassZ = arch.echoOffsets[arch.echoOffsets.length - 1].z - 0.022;
+            wmOffsetX = arch.echoOffsets[0].x;
+            wmOffsetY = arch.echoOffsets[0].y;
+          } else if (arch.kind === 'ribbed-monolith') {
+            // Bearmount: monumental wide-backed monolith with subtle embossed vertical fin ribs along flanks
+            const backW = outerW + arch.backWing * 2;
+            const backH = outerH + 0.14;
+            const monolith = new THREE.Mesh(new THREE.BoxGeometry(backW, backH, slabDepth), bodyMat);
+            tiltGroup.add(monolith);
+            const mEdges = new THREE.LineSegments(new THREE.EdgesGeometry(monolith.geometry), makeWireMat(0.22));
+            tiltGroup.add(mEdges);
+
+            const finGeo = new THREE.BoxGeometry(0.028, backH * 0.94, 0.095);
+            const finWireMat = makeWireMat(0.22);
+            const nFins = arch.finCount;
+            for (let f = 0; f < nFins; f++) {
+              const t = f / Math.max(1, nFins - 1);
+              const zStep = -slabDepth * 0.5 + 0.04 + t * (slabDepth + 0.01);
+              const xOff = backW * 0.5 + 0.016;
+              [-1, 1].forEach(side => {
+                const fin = new THREE.Mesh(finGeo, bodyMat);
+                fin.position.set(side * (xOff + (1 - t) * 0.03), 0, zStep * 0.85);
+                tiltGroup.add(fin);
+                const fe = new THREE.LineSegments(new THREE.EdgesGeometry(finGeo), finWireMat);
+                fe.position.copy(fin.position);
+                tiltGroup.add(fe);
+              });
+            }
+
+            frontFaceZ = slabDepth * 0.5;
+            rearGlassZ = -slabDepth * 0.5;
+            wmHostW = backW * 0.94;
+            wmHostH = backH * 0.92;
+          } else if (arch.kind === 'suspended-gallery') {
+            // HRZN pop-up: floating minimal gallery plate suspended over an ultra-thin hairline plinth + internal crosshair
+            const plate = new THREE.Mesh(new THREE.BoxGeometry(outerW, outerH, slabDepth), bodyMat);
+            tiltGroup.add(plate);
+            const pEdges = new THREE.LineSegments(new THREE.EdgesGeometry(plate.geometry), makeWireMat(0.26));
+            tiltGroup.add(pEdges);
+
+            // Subtle internal geometric crosshair wireframe suspended behind plate (visible at oblique angle)
+            const chZ = -(slabDepth * 0.5 + 0.19);
+            const hw = outerW * 0.48;
+            const hh = outerH * 0.48;
+            const chVerts = new Float32Array([
+              -hw, 0, chZ,  hw, 0, chZ,
+               0, -hh, chZ,  0, hh, chZ,
+              -hw, -hh, chZ,  hw, -hh, chZ,
+               hw, -hh, chZ,  hw,  hh, chZ,
+               hw,  hh, chZ, -hw,  hh, chZ,
+              -hw,  hh, chZ, -hw, -hh, chZ,
+              -hw * 0.55, -hh * 0.55, chZ,  hw * 0.55,  hh * 0.55, chZ,
+              -hw * 0.55,  hh * 0.55, chZ,  hw * 0.55, -hh * 0.55, chZ,
+              // Subtle depth rails connecting plate corners back to crosshair frame
+              -hw,  hh, -slabDepth * 0.5, -hw,  hh, chZ,
+               hw,  hh, -slabDepth * 0.5,  hw,  hh, chZ,
+              -hw, -hh, -slabDepth * 0.5, -hw, -hh, chZ,
+               hw, -hh, -slabDepth * 0.5,  hw, -hh, chZ
+            ]);
+            const chGeo = new THREE.BufferGeometry();
+            chGeo.setAttribute('position', new THREE.BufferAttribute(chVerts, 3));
+            const crosshair = new THREE.LineSegments(chGeo, makeWireMat(0.24));
+            tiltGroup.add(crosshair);
+
+            // Grounded ultra-thin hairline plinth pedestal directly on floorY
+            const plinthGroup = new THREE.Group();
+            const plGeo = new THREE.BoxGeometry(outerW * 1.06, arch.plinthHeight, arch.plinthDepth);
+            const plMesh = new THREE.Mesh(plGeo, bodyMat);
+            plMesh.position.y = floorY + arch.plinthHeight * 0.5;
+            plinthGroup.add(plMesh);
+            const plEdges = new THREE.LineSegments(new THREE.EdgesGeometry(plGeo), makeWireMat(0.32));
+            plEdges.position.copy(plMesh.position);
+            plinthGroup.add(plEdges);
+
+            // Hairline vertical tension risers from plinth up toward hovering plate
+            const riserH = arch.restLift - arch.plinthHeight - 0.04;
+            const rVerts = new Float32Array([
+              -outerW * 0.36, floorY + arch.plinthHeight, 0, -outerW * 0.36, floorY + arch.plinthHeight + riserH, 0,
+               outerW * 0.36, floorY + arch.plinthHeight, 0,  outerW * 0.36, floorY + arch.plinthHeight + riserH, 0
+            ]);
+            const rGeo = new THREE.BufferGeometry();
+            rGeo.setAttribute('position', new THREE.BufferAttribute(rVerts, 3));
+            plinthGroup.add(new THREE.LineSegments(rGeo, makeWireMat(0.24)));
+            pedestalMesh = plinthGroup;
+            group.add(plinthGroup);
+
+            rearGlassZ = chZ - 0.015;
+          } else {
+            // Sharpz Studio family: sharp carved architectural blade + floating wireframe structural frame cage behind
+            const blade = new THREE.Mesh(new THREE.BoxGeometry(outerW, outerH, slabDepth), bodyMat);
+            tiltGroup.add(blade);
+            const bEdges = new THREE.LineSegments(new THREE.EdgesGeometry(blade.geometry), makeWireMat(0.28));
+            tiltGroup.add(bEdges);
+
+            // Subtle knife-edge vertical bevel fins
+            const sideBladeGeo = new THREE.BoxGeometry(0.018, outerH * 1.03, slabDepth * 0.42);
+            [-1, 1].forEach(side => {
+              const sb = new THREE.Mesh(sideBladeGeo, bodyMat);
+              sb.position.set(side * (outerW * 0.5 + 0.012), 0, -slabDepth * 0.14);
+              tiltGroup.add(sb);
+            });
+
+            if (arch.crownBlade) {
+              const crownGeo = new THREE.BoxGeometry(outerW * 1.08, 0.022, slabDepth * 0.55);
+              [1, -1].forEach(sy => {
+                const cb = new THREE.Mesh(crownGeo, bodyMat);
+                cb.position.set(0, sy * (outerH * 0.5 + 0.03), -slabDepth * 0.16);
+                tiltGroup.add(cb);
+                const cbe = new THREE.LineSegments(new THREE.EdgesGeometry(crownGeo), makeWireMat(0.3));
+                cbe.position.copy(cb.position);
+                tiltGroup.add(cbe);
+              });
+            }
+
+            // Floating wireframe structural frame cage just behind the print face
+            const cageW = outerW + 0.16;
+            const cageH = outerH + 0.16;
+            const cageZ = -(slabDepth * 0.5 + arch.cageGap);
+            const ox = arch.cageOffsetX || 0;
+            const oy = arch.cageOffsetY || 0;
+            const cageGeo = new THREE.BoxGeometry(cageW, cageH, arch.doubleRail ? 0.16 : 0.075);
+            const cage = new THREE.LineSegments(new THREE.EdgesGeometry(cageGeo), makeWireMat(0.34));
+            cage.position.set(ox, oy, cageZ);
+            tiltGroup.add(cage);
+
+            // Four corner structural tie-rods connecting blade to rear wireframe cage
+            const tieVerts = [
+              -outerW * 0.5,  outerH * 0.5, -slabDepth * 0.5, ox - cageW * 0.5, oy + cageH * 0.5, cageZ,
+               outerW * 0.5,  outerH * 0.5, -slabDepth * 0.5, ox + cageW * 0.5, oy + cageH * 0.5, cageZ,
+              -outerW * 0.5, -outerH * 0.5, -slabDepth * 0.5, ox - cageW * 0.5, oy - cageH * 0.5, cageZ,
+               outerW * 0.5, -outerH * 0.5, -slabDepth * 0.5, ox + cageW * 0.5, oy - cageH * 0.5, cageZ
+            ];
+            if (arch.diagonalBrace) {
+              tieVerts.push(
+                ox - cageW * 0.5, oy - cageH * 0.5, cageZ, ox + cageW * 0.5, oy + cageH * 0.5, cageZ,
+                ox - cageW * 0.5, oy + cageH * 0.5, cageZ, ox + cageW * 0.5, oy - cageH * 0.5, cageZ
+              );
+            }
+            if (arch.doubleRail) {
+              tieVerts.push(
+                ox - cageW * 0.5, oy + cageH * 0.18, cageZ, ox + cageW * 0.5, oy + cageH * 0.18, cageZ,
+                ox - cageW * 0.5, oy - cageH * 0.18, cageZ, ox + cageW * 0.5, oy - cageH * 0.18, cageZ
+              );
+            }
+            const tGeo = new THREE.BufferGeometry();
+            tGeo.setAttribute('position', new THREE.Float32BufferAttribute(tieVerts, 3));
+            tiltGroup.add(new THREE.LineSegments(tGeo, makeWireMat(0.22)));
+
+            rearGlassZ = cageZ - 0.045;
+            wmOffsetX = ox;
+            wmOffsetY = oy;
+          }
+
+          // Crisp front photograph plane
+          const photoMat = new THREE.MeshBasicMaterial({
+            map: tex,
+            toneMapped: false
+          });
+          const photoMesh = new THREE.Mesh(new THREE.PlaneGeometry(pw, ph), photoMat);
+          photoMesh.position.z = frontFaceZ + 0.004;
+          photoMesh.userData = { idx: item.idx };
+          tiltGroup.add(photoMesh);
+
+          // Subtle mirrored back plate so oblique angles never feel hollow
+          const backMat = new THREE.MeshBasicMaterial({
+            map: tex,
+            transparent: true,
+            opacity: arch.kind === 'stone-plinth' ? 0.1 : 0.18,
+            toneMapped: false
+          });
+          const backMesh = new THREE.Mesh(new THREE.PlaneGeometry(pw, ph), backMat);
+          backMesh.position.z = rearGlassZ - 0.003;
+          backMesh.rotation.y = Math.PI;
+          tiltGroup.add(backMesh);
+
+          // Engraved typographic relief watermark etched softly inside the rear glass plane
+          const wmAsset = createWatermarkTexture(arch.glyph, arch.sub);
+          const wmUniforms = {
+            uMap: { value: wmAsset.tex },
+            uReveal: { value: item.idx === 0 ? 0.11 : 0.0 },
+            uObsidian: { value: 0.0 }
+          };
+          const wmMat = new THREE.ShaderMaterial({
+            uniforms: wmUniforms,
+            vertexShader: watermarkVertex,
+            fragmentShader: watermarkFragment,
+            transparent: true,
+            depthWrite: false,
+            side: THREE.DoubleSide
+          });
+          const wmPlane = new THREE.Mesh(new THREE.PlaneGeometry(wmHostW, wmHostH), wmMat);
+          wmPlane.position.set(wmOffsetX, wmOffsetY, rearGlassZ - 0.012);
+          tiltGroup.add(wmPlane);
+
+          // Front custom GLSL Restrained Grazing-Edge Chromatic Glass Bevel
+          const bevelUniforms = {
+            uPrism: { value: FINISH_META.clear.prism },
+            uGlassAlpha: { value: FINISH_META.clear.glassAlpha },
+            uVel: { value: 0.0 },
+            uTime: { value: 0.0 },
+            uFocus: { value: item.idx === 0 ? 1.0 : 0.0 },
+            uObsidian: { value: 0.0 },
+            uMouse: { value: new THREE.Vector2(0, 0) },
+            uSize: { value: new THREE.Vector2(outerW, outerH) },
+            uInnerRatio: { value: new THREE.Vector2(pw / outerW, ph / outerH) }
+          };
+          const bevelMat = new THREE.ShaderMaterial({
+            uniforms: bevelUniforms,
+            vertexShader: bevelVertex,
+            fragmentShader: bevelFragment,
+            transparent: true,
+            depthWrite: false
+          });
+          const bevelMesh = new THREE.Mesh(new THREE.PlaneGeometry(outerW, outerH), bevelMat);
+          bevelMesh.position.z = frontFaceZ + 0.012;
+          bevelMesh.userData = { idx: item.idx };
+          tiltGroup.add(bevelMesh);
+
+          // Ground contact shadow plane
+          const shadowMat = new THREE.MeshBasicMaterial({
+            map: shadowTex,
+            transparent: true,
+            opacity: arch.kind === 'stone-plinth' ? 0.42 : 0.34,
+            depthWrite: false
+          });
+          const shadowMesh = new THREE.Mesh(new THREE.PlaneGeometry(outerW * 1.48, 2.25), shadowMat);
+          shadowMesh.rotation.x = -Math.PI / 2;
+          shadowMesh.position.y = floorY + 0.004;
+          group.add(shadowMesh);
+
+          // Vertical-fade inverted floor reflection plane
+          const reflUniforms = {
+            uMap: { value: tex },
+            uAlpha: { value: FINISH_META.clear.reflectAlpha },
+            uFocus: { value: item.idx === 0 ? 1.0 : 0.0 }
+          };
+          const reflMat = new THREE.ShaderMaterial({
+            uniforms: reflUniforms,
+            vertexShader: reflVertex,
+            fragmentShader: reflFragment,
+            transparent: true,
+            depthWrite: false
+          });
+          const reflH = Math.min(1.45, ph * 0.5);
+          const reflMesh = new THREE.Mesh(new THREE.PlaneGeometry(pw, reflH), reflMat);
+          reflMesh.rotation.x = -Math.PI / 2;
+          reflMesh.position.set(0, floorY + 0.006, reflH * 0.5 + 0.05);
+          group.add(reflMesh);
+
+          // Base vertical resting offset tailored per architectural profile
+          const baseY = floorY + (arch.restLift || 0.36) + outerH * 0.5;
+          tiltGroup.position.y = baseY;
+
+          scene.add(group);
+          return {
+            item,
+            group,
+            tiltGroup,
+            pedestalMesh,
+            hitTargets: [photoMesh, bevelMesh],
+            bevelUniforms,
+            bodyUniforms,
+            stoneUniforms,
+            wmUniforms,
+            wmAsset,
+            wireMats,
+            echoMats,
+            reflUniforms,
+            shadowMat,
+            reflMesh,
+            baseY,
+            curTiltX: 0,
+            curTiltY: 0,
+            curFocus: item.idx === 0 ? 1 : 0,
+            curWmReveal: item.idx === 0 ? 0.11 : 0
+          };
+        });
+
+        // Redraw watermark relief canvases once Syne webfont finishes loading
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(() => {
+            slabs.forEach(s => {
+              drawWatermarkCanvas(s.wmAsset.canvas, s.item.arch.glyph, s.item.arch.sub);
+              s.wmAsset.tex.needsUpdate = true;
+            });
+          });
+        }
+
+        // Handle WebGL context loss gracefully
+        canvas.addEventListener('webglcontextlost', e => {
+          e.preventDefault();
+          enableWebGLFallback();
+        }, false);
+
+        onResize();
+        return true;
+      };
+
+      const enableWebGLFallback = () => {
+        webglReady = false;
+        stopLoop();
+        root.classList.add('webgl-off');
+        dockView.disabled = true;
+        dockView.textContent = 'Index';
+        setViewMode('index');
+      };
+
+      const onResize = () => {
+        if (!webglReady || !renderer || !camera) return;
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        const aspect = w / Math.max(h, 1);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(w, h, false);
+        camera.aspect = aspect;
+        // Responsive architectural lens framing (fits heroically on 390×844 portrait & 1440×900 desktop)
+        if (aspect < 0.85) {
+          camera.position.z = Math.min(13.8, Math.max(9.6, 3.85 / Math.max(aspect * 0.72, 0.25)));
+          camera.position.y = 0.08;
+          spacing = 3.55;
+        } else {
+          camera.position.z = 8.45;
+          camera.position.y = 0.08;
+          spacing = 3.82;
+        }
+        camera.updateProjectionMatrix();
+      };
+
+      window.addEventListener('resize', onResize, { passive: true });
+
+      // Raycasting for click-to-center / click-to-inspect & pointer hover
+      const raycaster = window.THREE ? new THREE.Raycaster() : null;
+      const mouseVec = window.THREE ? new THREE.Vector2() : null;
+      let hoveredIdx = -1;
+
+      const pickSlab = (clientX, clientY) => {
+        if (!webglReady || !raycaster || !camera) return -1;
+        mouseVec.x = (clientX / window.innerWidth) * 2 - 1;
+        mouseVec.y = -(clientY / window.innerHeight) * 2 + 1;
+        raycaster.setFromCamera(mouseVec, camera);
+        const targets = slabs.flatMap(s => s.hitTargets);
+        const hits = raycaster.intersectObjects(targets, false);
+        if (!hits.length) return -1;
+        return hits[0].object.userData.idx;
+      };
+
+      canvas.addEventListener('pointermove', e => {
+        pointerNdc.x = (e.clientX / window.innerWidth) * 2 - 1;
+        pointerNdc.y = -(e.clientY / window.innerHeight) * 2 + 1;
+        if (!isDragging && viewMode === 'gallery') {
+          hoveredIdx = pickSlab(e.clientX, e.clientY);
+          canvas.classList.toggle('hovering', hoveredIdx >= 0);
+        }
+      }, { passive: true });
+
+      canvas.addEventListener('pointerdown', e => {
+        pointerDownPos.x = e.clientX;
+        pointerDownPos.y = e.clientY;
+        isDragging = true;
+        canvas.classList.add('dragging');
+      }, { passive: true });
+
+      window.addEventListener('pointerup', e => {
+        if (!isDragging) return;
+        isDragging = false;
+        canvas.classList.remove('dragging');
+        const dist = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
+        if (dist < 7 && viewMode === 'gallery' && !specimen.classList.contains('open') && !infoModal.classList.contains('open') && e.target === canvas) {
+          const hit = pickSlab(e.clientX, e.clientY);
+          if (hit >= 0) {
+            if (hit === currentIndex) {
+              openSpecimen(hit, hudInspect);
+            } else {
+              jumpToIndex(hit, false);
+            }
+          }
+        }
+      }, { passive: true });
+
+      // Smooth inertial drag + wheel via GSAP Observer
+      let observerDragged = false;
+      if (window.Observer) {
+        Observer.create({
+          target: canvas,
+          type: 'wheel,touch,pointer',
+          preventDefault: false,
+          wheelSpeed: 1,
+          tolerance: 4,
+          onChange: self => {
+            if (viewMode !== 'gallery' || !webglReady) return;
+            if (specimen.classList.contains('open') || infoModal.classList.contains('open')) return;
+            const isWheel = self.event && self.event.type === 'wheel';
+            if (isWheel) {
+              const dominantDelta = Math.abs(self.deltaX) > Math.abs(self.deltaY) ? self.deltaX : self.deltaY;
+              scrollTarget += dominantDelta * 0.0028;
+              lastWheelAt = performance.now();
+            } else if (self.isDragging) {
+              if (Math.abs(self.deltaX) > 2 || Math.abs(self.deltaY) > 2) observerDragged = true;
+              const dragScale = window.innerWidth < 600 ? 0.0046 : 0.0026;
+              scrollTarget -= self.deltaX * dragScale;
+              lastWheelAt = performance.now();
+            }
+          },
+          onRelease: () => {
+            if (viewMode !== 'gallery' || !webglReady) return;
+            if (observerDragged) {
+              scrollTarget = Math.round(scrollTarget);
+              observerDragged = false;
+            }
+          }
+        });
+      }
+
+      // Main animation loop
+      let lastTime = performance.now();
+      let prevScrollPos = 0;
+
+      const renderFrame = now => {
+        if (!webglReady || viewMode !== 'gallery') {
+          loopActive = false;
+          return;
+        }
+        const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+        lastTime = now;
+
+        // Gentle spring snap after wheel settles
+        if (!isDragging && now - lastWheelAt > 180) {
+          const snapped = Math.round(scrollTarget);
+          scrollTarget += (snapped - scrollTarget) * (reduced ? 1 : 0.14);
+        }
+
+        // Inertial smoothing
+        const ease = reduced ? 1 : (1 - Math.exp(-8.5 * dt));
+        prevScrollPos = scrollPos;
+        scrollPos += (scrollTarget - scrollPos) * ease;
+        const instantVel = (scrollPos - prevScrollPos) / dt;
+        scrollVel += (instantVel - scrollVel) * Math.min(1, dt * 10);
+
+        // Smooth pointer parallax
+        smoothPointer.x += (pointerNdc.x - smoothPointer.x) * (reduced ? 1 : 0.1);
+        smoothPointer.y += (pointerNdc.y - smoothPointer.y) * (reduced ? 1 : 0.1);
+
+        // Determine nearest centered monolith
+        const centered = wrapModulo(Math.round(scrollPos), N);
+        if (centered !== currentIndex) {
+          currentIndex = centered;
+          updateHUD(currentIndex);
+        }
+
+        // Scroll floor grid in sync with corridor motion
+        if (floorUniforms) {
+          floorUniforms.uOffset.value = scrollPos * spacing;
+        }
+
+        const tSec = now * 0.001;
+        const halfN = N * 0.5;
+
+        slabs.forEach((s, i) => {
+          const deltaIdx = shortestMod(i - scrollPos, N);
+          const absD = Math.abs(deltaIdx);
+          const focusTarget = Math.max(0, 1 - absD * 1.12);
+          s.curFocus += (focusTarget - s.curFocus) * Math.min(1, dt * 9);
+
+          // Infinite horizontal gallery corridor placement with gentle curved depth
+          const x = deltaIdx * spacing;
+          const z = 0.62 * s.curFocus - absD * 0.62 - Math.min(absD * absD, 8) * 0.14;
+          const floatY = reduced ? 0 : Math.sin(tSec * 0.7 + i * 1.15) * 0.042;
+          const scale = 0.88 + s.curFocus * 0.15;
+
+          // Subtle architectural angle inward toward viewer + inertial air-tilt + liquid pointer tilt
+          const corridorRotY = -Math.atan(deltaIdx * 0.28) * 0.72;
+          const velTilt = reduced ? 0 : Math.max(-0.2, Math.min(0.2, -scrollVel * 0.055));
+          const hoverBoost = hoveredIdx === i ? 1.25 : 0.65;
+          const pointerRotY = reduced ? 0 : smoothPointer.x * 0.1 * s.curFocus * hoverBoost;
+          const pointerRotX = reduced ? 0 : -smoothPointer.y * 0.065 * s.curFocus * hoverBoost;
+
+          s.curTiltY += ((corridorRotY + velTilt + pointerRotY) - s.curTiltY) * Math.min(1, dt * 8);
+          s.curTiltX += (pointerRotX - s.curTiltX) * Math.min(1, dt * 8);
+
+          s.group.position.set(x, 0, z);
+          s.tiltGroup.position.y = s.baseY + floatY + s.curFocus * 0.06;
+          s.tiltGroup.rotation.set(s.curTiltX, s.curTiltY, 0);
+          s.tiltGroup.scale.setScalar(scale);
+
+          // Keep contact shadow, pedestal, and reflection grounded directly under object
+          const baseShadowOp = s.item.arch.kind === 'stone-plinth' ? 0.42 : 0.34;
+          s.shadowMat.opacity = (finishKey === 'obsidian' ? 0.58 : baseShadowOp) * (0.45 + s.curFocus * 0.55);
+          s.reflMesh.scale.x = scale;
+          if (s.pedestalMesh) {
+            s.pedestalMesh.scale.x = scale;
+            s.pedestalMesh.rotation.y = s.curTiltY * 0.35;
+          }
+
+          // Update custom GLSL uniforms
+          const clVel = Math.max(-1.6, Math.min(1.6, scrollVel));
+          const isHover = hoveredIdx === i ? 1.0 : 0.0;
+          const wmTarget = Math.min(0.2, s.curFocus * 0.1 + isHover * s.curFocus * 0.09);
+          s.curWmReveal += (wmTarget - s.curWmReveal) * Math.min(1, dt * 7);
+
+          s.bevelUniforms.uVel.value = clVel;
+          s.bevelUniforms.uTime.value = tSec;
+          s.bevelUniforms.uFocus.value = s.curFocus;
+          s.bevelUniforms.uMouse.value.set(smoothPointer.x, smoothPointer.y);
+          s.bodyUniforms.uVel.value = clVel;
+          if (s.wmUniforms) s.wmUniforms.uReveal.value = s.curWmReveal;
+          s.reflUniforms.uFocus.value = s.curFocus;
+
+          // Hide distant wrapped slabs gently behind fog
+          s.group.visible = absD < halfN + 0.6;
+        });
+
+        renderer.render(scene, camera);
+        rafId = requestAnimationFrame(renderFrame);
+      };
+
+      const startLoop = () => {
+        if (loopActive || !webglReady || viewMode !== 'gallery') return;
+        loopActive = true;
+        lastTime = performance.now();
+        rafId = requestAnimationFrame(renderFrame);
+      };
+
+      const stopLoop = () => {
+        loopActive = false;
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = 0;
+      };
+
+      // Boot sequence
+      buildIndexGrid();
+      updateHUD(0);
+      preloadAllPalettes();
+
+      webglReady = initThree();
+      if (!webglReady) {
+        enableWebGLFallback();
+      } else {
+        onResize();
+        startLoop();
+        if (window.gsap && !reduced) {
+          gsap.from('.stage-hud', { y: 18, autoAlpha: 0, duration: 0.65, delay: 0.12, ease: 'expo.out' });
+          gsap.from('.dock', { y: 20, autoAlpha: 0, duration: 0.6, delay: 0.18, ease: 'expo.out' });
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
